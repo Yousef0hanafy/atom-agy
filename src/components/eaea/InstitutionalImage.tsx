@@ -1,0 +1,94 @@
+type AspectRatio = '21:9' | '16:9' | '4:3' | '3:2' | '1:1';
+
+type FallbackType = 'geometric' | 'typographic' | 'solid';
+
+interface InstitutionalImageProps {
+  src?: string;
+  alt: string;
+  aspectRatio?: AspectRatio;
+  overlay?: boolean;
+  fallback?: FallbackType;
+  fallbackContent?: string;
+  className?: string;
+}
+
+const aspectClasses: Record<AspectRatio, string> = {
+  '21:9': 'aspect-[21/9]',
+  '16:9': 'aspect-video',
+  '4:3': 'aspect-[4/3]',
+  '3:2': 'aspect-[3/2]',
+  '1:1': 'aspect-square',
+};
+
+export function InstitutionalImage({
+  src,
+  alt,
+  aspectRatio = '16:9',
+  overlay = false,
+  fallback = 'geometric',
+  fallbackContent,
+  className = '',
+}: InstitutionalImageProps) {
+  const baseClass = `relative overflow-hidden bg-primary/5 ${aspectClasses[aspectRatio]} ${className}`;
+
+  if (src) {
+    return (
+      <div className={baseClass}>
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
+        {overlay && (
+          <div className="absolute inset-0 bg-primary/65" />
+        )}
+      </div>
+    );
+  }
+
+  // Fallback: Geometric scientific pattern
+  if (fallback === 'geometric') {
+    return (
+      <div className={`${baseClass} flex items-center justify-center`}>
+        <div className="absolute inset-0 opacity-[0.04]">
+          <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id={`grid-${fallbackContent || 'default'}`} width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-primary" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill={`url(#grid-${fallbackContent || 'default'})`} />
+          </svg>
+        </div>
+        {fallbackContent && (
+          <span className="relative font-heading text-4xl font-bold text-primary/8 sm:text-6xl lg:text-8xl">
+            {fallbackContent}
+          </span>
+        )}
+        {overlay && <div className="absolute inset-0 bg-primary/65" />}
+      </div>
+    );
+  }
+
+  // Fallback: Typographic
+  if (fallback === 'typographic') {
+    return (
+      <div className={`${baseClass} flex items-center justify-center bg-section-alt`}>
+        {fallbackContent && (
+          <span className="font-heading text-5xl font-bold text-primary/10 sm:text-7xl lg:text-9xl" dir="ltr">
+            {fallbackContent}
+          </span>
+        )}
+        {overlay && <div className="absolute inset-0 bg-primary/65" />}
+      </div>
+    );
+  }
+
+  // Fallback: Solid
+  return (
+    <div className={`${baseClass} bg-primary`}>
+      {overlay && <div className="absolute inset-0 bg-primary/40" />}
+    </div>
+  );
+}

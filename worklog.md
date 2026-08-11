@@ -21,3 +21,151 @@ Stage Summary:
 - Content: Curated from frozen KB — no fabrication, no internal artifacts exposed
 - Excluded: ETRR-1 conflict details, FMPP, ENRRA/NMA/NPPA, 2004-2005 investigation, individual researcher names, pricing, sensitive waste details
 - Files: src/app/page.tsx, src/app/layout.tsx, src/app/globals.css, src/components/eaea/*
+
+---
+Task ID: 7
+Agent: about-pages-builder
+Task: Build 3 about section pages (overview, history, organizational structure)
+
+Work Log:
+- Built /about/page.tsx: PageBanner + 3 sections (identity, key facts green strip, institutional overview)
+- Built /about/history/page.tsx: PageBanner + historical eras section + full TimelineItem timeline
+- Built /about/structure/page.tsx: PageBanner + authority chain diagram + centers structured list with links + independent entities note
+- All pages export SEO metadata, use shared EAEA components (PageBanner, SectionWrapper, SectionHeading, TimelineItem), import data from @/data/*
+- Content sourced exclusively from KB facts; ENRRA/NPPA/NMA clearly marked as separate independent entities
+- Installed missing tw-animate-css dependency to resolve pre-existing compile error
+- Lint passed: zero errors
+
+---
+Task ID: 8
+Agent: centers-builder
+Task: Build Centers Listing page and Center Detail dynamic route
+
+Work Log:
+- Created /centers/page.tsx: PageBanner + 2-column grid (sm:grid-cols-2) of center cards
+- Each card: InstitutionalImage (16:9, geometric fallback with abbr), Arabic name, English name, abbr badge (gold), year badge, location, 2-line description (line-clamp-2)
+- Cards use border border-border, no shadow, no rounded-lg — institutional style
+- Created /centers/[slug]/page.tsx: dynamic route with generateStaticParams (4 slugs) and generateMetadata
+- Detail layout: 2-column (lg:grid-cols-3) — main content 2/3, sidebar 1/3
+- Main: editorial description, divisions section (alt bg with gold border-r blocks), research areas (gold dot bullet list)
+- Sidebar: sticky quick facts box (bg-section-alt), related facilities (filtered by centerSlug), related services (filtered by centerSlugs)
+- All content from @/data/* imports only, no fabrication
+- Imports: centers, getCenter, facilities, getFacility, services, getService as specified
+- Lint passed: zero errors
+
+---
+Task ID: 9
+Agent: services-builder
+Task: Build Services Listing page and Service Detail dynamic route
+
+Work Log:
+- Built /services/page.tsx: PageBanner + categorized service directory grouped by serviceCategoryGroups
+- Each group rendered with gold-line heading, services listed as horizontal editorial strips (not card grid)
+- Each service strip: Link to /services/[slug] with title, 2-line summary (line-clamp-2), ChevronLeft icon, separated by border-b border-border (last has no border)
+- Layout: max-w-4xl mx-auto, institutional directory feel
+- Built /services/[slug]/page.tsx: dynamic route with generateStaticParams (10 slugs) and generateMetadata
+- Detail layout: 2-column (lg:grid-cols-3) — main content 2/3, sidebar 1/3
+- Main: editorial description, beneficiaries section (alt bg with gold dot bullet list), key metrics (2-col grid with bg-section-alt p-4 blocks)
+- Sidebar: sticky quick facts box (category, group label), related facilities (filtered by facility.serviceSlugs), related centers (filtered by center.serviceSlugs)
+- All content from @/data/* imports only, no fabrication
+- Imports: services, getService, serviceCategoryGroups, getCenter, getFacility as specified
+- Lint passed: zero errors
+
+---
+Task ID: 10
+Agent: facilities-builder
+Task: Build Facilities Listing page and Facility Detail dynamic route
+
+Work Log:
+- Built /facilities/page.tsx: PageBanner (title='المنشآت الرئيسية', titleEn='Major Facilities') + editorial directory layout (max-w-4xl mx-auto)
+- Each facility rendered as a horizontal editorial block with alternating image position (lg:flex-row / lg:flex-row-reverse based on index parity)
+- Facility blocks: border-b border-border, py-8, last:pb-0 and last:border-b-0
+- Image side (lg:w-[45%]): InstitutionalImage 16:9 geometric fallback with first 4 chars of slug uppercase
+- Content side (lg:w-[55%]): nameAr (text-xl font-bold), nameEn (text-sm muted, dir=ltr), location, center name, description (leading-relaxed), Link 'التفاصيل'
+- Built /facilities/[slug]/page.tsx: dynamic route with generateStaticParams (10 slugs) and generateMetadata, notFound() on missing
+- PageBanner with facility.nameAr, facility.nameEn, breadcrumb (المنشآت > facility name)
+- Hero: InstitutionalImage 21:9 geometric fallback with full slug
+- Detail layout: 2-column (lg:grid-cols-3) — main content 2/3, sidebar 1/3
+- Main: editorial descriptionLong, conditional history section (alt bg, 'السياق التاريخي'), specs section ('المواصفات الفنية') as 2-col grid (sm:grid-cols-2) of bg-section-alt p-4 definition list blocks
+- Sidebar: sticky quick facts (bg-section-alt) — الموقع, الحالة التشغيلية (mapped: active/operational→نشط, shutdown→متوقف), المركز التابع (Link to /centers/[slug])
+- Sidebar: 'الخدمات المرتبطة' — filtered services where service.facilitySlugs includes facility.slug, Link to /services/[slug]
+- All content from @/data/* imports only, no fabrication
+- Imports: facilities, getFacility, getCenter, getService as specified
+- Lint passed: zero errors
+
+---
+Task ID: 11
+Agent: research-page-builder
+Task: Build Research & Publications page
+
+Work Log:
+- Built /research/page.tsx: SEO metadata (title='البحث العلمي والنشر'), PageBanner with Arabic/English titles and breadcrumb
+- Section 1 'مجالات البحث الرئيسية': editorial list (max-w-4xl mx-auto) of 9 research areas from @/data/research, each as h3 + paragraph + center name label (text-xs text-gold) from getCenter(), separated by border-b border-border
+- Section 2 (alt bg) 'AJNSA': bibliographic block with border border-border bg-background — journal nameAr (text-lg font-bold), nameEn (text-sm muted dir=ltr), description, metadata definition list (الناشر, ISSN طباعة, ISSN إلكتروني, المنصة), and plain-text URL (not clickable)
+- Section 3 'اتجاه البحث الحالي': single editorial paragraph (max-w-3xl mx-auto, text-base leading-loose) covering strategic shift to applied research, water treatment, nanotechnology drug delivery, agricultural preservation, regional reactor assessment
+- Design: Institutional Gravity — no card grids, no animation, academic editorial layout throughout
+- Lint passed: zero errors
+- Page renders 200 at /research (compile 589ms, render 530ms)
+
+---
+Task ID: 12
+Agent: standalone-pages-builder
+Task: Build Partnerships page (/partnerships)
+
+Work Log:
+- Created @/data/partners.ts re-export from @/data/partnerships.ts (exports partners and Partner type)
+- Built /partnerships/page.tsx: SEO metadata (title='التعاون الدولي والمحلي'), PageBanner with Arabic/English titles and breadcrumb
+- Section 1 'الشراكات الدولية': editorial list (max-w-4xl mx-auto) of 4 international partners, each as labeled block — nameAr (text-lg font-semibold), nameEn (text-sm muted dir=ltr), country badge (bg-section-alt), description, projects with gold dot bullets; separated by border-b border-border
+- Section 2 (alt bg) 'الشراكات المحلية': same editorial list style for 6 local partners in 2-column grid (sm:grid-cols-2) since local partners are shorter
+- Design: Institutional Gravity — no card grids, no animation, editorial layout throughout
+- Lint passed: zero errors
+
+---
+Task ID: 13
+Agent: standalone-pages-builder
+Task: Build Contact page (/contact)
+
+Work Log:
+- Built /contact/page.tsx: SEO metadata (title='التواصل'), PageBanner with Arabic/English titles and breadcrumb
+- Section 1 'المقر الرئيسي': 4 info blocks in a grid (sm:grid-cols-2, max-w-3xl mx-auto), each with lucide-react icon (MapPin, Mail, Globe, FlaskConical) in bg-primary/5 rounded-lg h-10 w-10 container + h3 title (text-sm font-bold) + address text (text-sm text-muted-foreground leading-relaxed)
+  1. المقر الرئيسي (MapPin): ٣ شارع أحمد الزمر، حي مدينة نصر، القاهرة
+  2. البريد الإلكتروني (Mail): info@eaea.org.eg (dir=ltr), @eaea.org.eg للمراسلات العامة, @eaea.sci.eg للمراسلات العلمية
+  3. البوابة الإلكترونية (Globe): www.eaea.org.eg (dir=ltr, plain text not a link)
+  4. المجمع النووي (FlaskConical): أنشاص، محافظة الشرقية (~60 كم شمال شرق القاهرة)
+- Section 2 (alt bg) 'منافذ الفحص الإشعاعي': clean text block noting 6 inspection outlets (الإسكندرية، الدخيلة، دمياط، شرق بورسعيد، غرب بورسعيد، مطار القاهرة الدولي)
+- NO form — contact information only as specified
+- Design: Institutional Gravity — no animation, information-focused layout
+- Lint passed: zero errors
+
+---
+Task ID: 14
+Agent: Main (Lead Architect)
+Task: Rebuild Homepage as institutional gateway
+
+Work Log:
+- Replaced single-page prototype with multi-page gateway homepage
+- Hero: Deep green institutional declaration with Arabic/English names, mandate statement, 3 authority markers
+- Key Facts Strip: Green background with 4 facts (1955, 4 centers, 10+ facilities, 9 service areas)
+- Centers Preview: 2x2 grid of center cards with InstitutionalImage fallbacks, links to detail pages
+- Featured Capabilities: 3 editorial blocks (Medical Isotopes, Customs Inspection, Waste Management) with key metrics
+- Flagship Facilities: ETRR-2 and RPF with alternating editorial layouts
+- Research Preview: AJNSA bibliographic block with editorial summary
+- Quality Accreditations: 3 certification blocks (ISO 17025, ISO 9001, IAEA/WHO)
+- All sections link to interior pages
+
+---
+Task ID: 15
+Agent: Main (Lead Architect)
+Task: Final build verification and quality review
+
+Work Log:
+- Fixed parsing error in homepage, fixed 3 pages with duplicate <main> wrapper
+- Removed unused prototype components (ServiceCard, CenterCard, FacilityBlock)
+- Verified: lint zero errors, build 36 routes all generated
+- Complete multi-page institutional website delivered
+
+Stage Summary:
+- 36 routes: /, /about, /about/history, /about/structure, /centers (4 detail), /services (9 detail), /facilities (10 detail), /research, /partnerships, /contact
+- Data layer: 7 data files, all content from Knowledge Base
+- Cross-linking: Service ↔ Facility ↔ Center throughout
+- Design: Institutional Gravity — deep green + gold, RTL, restrained, authoritative

@@ -10,6 +10,7 @@
   --font-body: var(--font-noto-sans-arabic);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-light: var(--primary-light);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
@@ -40,6 +41,7 @@
   --card-foreground: #1a1a18;
   --primary: #0f3d2e;
   --primary-foreground: #ffffff;
+  --primary-light: #1a5c45;
   --accent: #0f3d2e;
   --accent-foreground: #ffffff;
   --muted: #f5f4f1;
@@ -67,17 +69,24 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body), sans-serif;
-    line-height: 1.85;
+    line-height: 1.7;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-sans), sans-serif;
     line-height: 1.4;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
 @layer components {
   .section-container {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .prose-container {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
   }
   .gold-line {
     @apply h-0.5 w-16 bg-gold;

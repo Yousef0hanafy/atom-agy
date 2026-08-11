@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cairo, Noto_Sans_Arabic } from "next/font/google";
+import { Header } from "@/components/eaea/Header";
+import { Footer } from "@/components/eaea/Footer";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -17,7 +19,10 @@ const notoSansArabic = Noto_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "هيئة الطاقة الذرية المصرية — EAEA",
+  title: {
+    default: "هيئة الطاقة الذرية المصرية — EAEA",
+    template: "%s — هيئة الطاقة الذرية المصرية",
+  },
   description:
     "الهيئة المصرية الرائدة في البحث والتطوير في التطبيقات السلمية للطاقة الذرية. تخدم الصحة والزراعة والصناعة والبيئة منذ 1955.",
   keywords: [
@@ -46,7 +51,9 @@ export default function RootLayout({
       <body
         className={`${cairo.variable} ${notoSansArabic.variable} antialiased`}
       >
-        {children}
+        <Header />
+        <main className="min-h-screen pt-16 sm:pt-18">{children}</main>
+        <Footer />
       </body>
     </html>
   );
