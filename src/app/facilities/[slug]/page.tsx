@@ -78,7 +78,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
 
             {/* History */}
             {facility.history && (
-              <div className="mt-12 border border-border bg-section-alt p-6 sm:p-8">
+              <div className="mt-10 border border-border bg-section-alt p-6 sm:p-8">
                 <SectionHeading title="السياق التاريخي" centered={false} />
                 <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
                   {facility.history}
@@ -88,7 +88,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
 
             {/* Technical specs */}
             {facility.specs.length > 0 && (
-              <div className="mt-12">
+              <div className="mt-10">
                 <SectionHeading title="المواصفات الفنية" centered={false} />
                 <div className="grid gap-3 sm:grid-cols-2">
                   {facility.specs.map((spec) => (
@@ -108,7 +108,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
 
           {/* Sidebar */}
           <aside className="lg:border-r lg:border-border lg:pr-5">
-            <div className="sticky top-16 space-y-8">
+            <div className="sticky top-24 space-y-8">
               <div className="border border-border bg-section-alt p-4">
                 <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
                   معلومات سريعة

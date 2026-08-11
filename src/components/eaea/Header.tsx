@@ -15,9 +15,20 @@ export function Header() {
 
   return (
     <header className="fixed top-0 right-0 left-0 z-50 bg-primary text-white">
-      {/* Thin gold accent line at very top */}
-      <div className="h-[2px] bg-gold" aria-hidden="true" />
-      <div className="section-container flex h-14 items-center justify-between lg:h-[3.25rem]">
+      {/* State affiliation strip — standard on Egyptian government portals */}
+      <div className="border-b border-white/[0.08]">
+        <div className="section-container flex items-center justify-end py-1">
+          <p className="text-[0.625rem] font-medium text-white/35" dir="ltr">
+            Arab Republic of Egypt — Ministry of Electricity and Renewable Energy
+          </p>
+        </div>
+      </div>
+
+      {/* Gold accent line */}
+      <div className="h-0.5 bg-gold" aria-hidden="true" />
+
+      {/* Main header bar */}
+      <div className="section-container flex h-[3.25rem] items-center justify-between">
         <Link href="/" className="flex items-center gap-3">
           <div className="relative h-9 w-9 shrink-0 overflow-hidden">
             <Image
@@ -29,17 +40,17 @@ export function Header() {
             />
           </div>
           <div className="hidden sm:block">
-            <p className="text-[0.8125rem] font-bold leading-tight tracking-wide">
+            <p className="text-[0.8125rem] font-bold leading-tight">
               هيئة الطاقة الذرية المصرية
             </p>
-            <p className="text-[0.6875rem] font-medium text-white/45 leading-tight" dir="ltr">
+            <p className="institutional-subtitle text-white/40 leading-tight" dir="ltr">
               Egyptian Atomic Energy Authority
             </p>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="التنقل الرئيسي">
+        <nav className="hidden items-center gap-0 lg:flex" aria-label="التنقل الرئيسي">
           {mainNavigation.map((item) => {
             const isActive =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -66,7 +77,7 @@ export function Header() {
                     />
                   </button>
                   {dropdownOpen === item.href && (
-                    <div className="absolute top-full right-0 pt-1">
+                    <div className="absolute top-full right-0 pt-0.5">
                       <div className="min-w-[200px] border border-white/10 bg-white py-0.5 shadow-lg">
                         {item.children!.map((child) => {
                           const childActive = pathname === child.href;
@@ -115,7 +126,13 @@ export function Header() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 overflow-y-auto bg-white p-0">
             <SheetTitle className="sr-only">القائمة الرئيسية</SheetTitle>
-            <div className="flex items-center gap-3 border-b border-border px-4 py-4">
+            {/* Mobile: state affiliation */}
+            <div className="border-b border-border px-4 py-2">
+              <p className="text-[0.625rem] text-muted-foreground">
+                تابعة لوزارة الكهرباء والطاقة المتجددة — جمهورية مصر العربية
+              </p>
+            </div>
+            <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
               <div className="relative h-8 w-8 shrink-0 overflow-hidden">
                 <Image
                   src="/eaea-logo.png"

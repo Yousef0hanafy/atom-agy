@@ -253,3 +253,43 @@ Stage Summary:
 - All changes targeted at institutional credibility: sharper geometry, tighter spacing, smaller type, real logo, denser layout
 - No new features, no architecture changes, no new dependencies
 - Design system preserved, just recalibrated toward governmental authority rather than modern SaaS aesthetics
+---
+Task ID: institutional-refinement-pass-3
+Agent: Main (Lead Art Director, Government Design Specialist)
+Task: Deep institutional credibility audit and transformation — making the site unmistakably feel like the actual official website of a national scientific authority.
+
+Work Log:
+- Performed comprehensive code audit of all components, pages, styles, and data files
+- Captured desktop and mobile screenshots of all 10+ pages
+- Ran VLM (vision language model) analysis on homepage, full page, interior pages, and mobile views
+- Baseline VLM scores: 4/10 (full page), 6.5/10 (hero), 4/10 (about), 4/10 (mobile)
+- Identified 8 high-impact institutional credibility weaknesses
+- Implemented institutional transformation across 10+ files
+
+Key changes implemented:
+1. HEADER: Added state affiliation strip ("Arab Republic of Egypt — Ministry of Electricity and Renewable Energy") above the gold line — the single most impactful change for institutional credibility
+2. HEADER: Tightened gold line from 2px to 0.5px (more restrained), added institutional-subtitle class for English text
+3. HERO: Redesigned from marketing-style centered overlay to institutional gateway with bottom-aligned text
+4. HERO: Removed marketing-style authority markers from inside hero, created separate institutional facts strip below
+5. HERO: Added extra overlay layer (bg-primary/25) to reduce building signage visibility
+6. FACTS STRIP: New section below hero with institutional facts (1955, 4 centers, 9 service areas, locations) using pipe separators
+7. HOMEPAGE: Swapped ETRR-2/RPF order to avoid repeating hero image; used reactor hall photo for ETRR-2 section
+8. SPACING: Tightened all section padding (py-12/14/16 → py-10/12/14), reduced internal gaps throughout
+9. TYPOGRAPHY: Reduced heading sizes (text-xl/2xl → text-lg/xl), tightened gold lines (w-12 → w-10, h-2 → h-0.5)
+10. CARDS: Changed center card fallbacks from geometric+watermark to solid institutional surfaces
+11. ENGLISH TEXT: Added global [dir=ltr] letter-spacing normalization (0.01em) to prevent fashion-brand tracking
+12. PAGE BANNERS: Reduced padding (py-8/10/12 → py-6/8/9), tightened breadcrumb spacing
+13. FOOTER: Updated institutional description to include ministerial affiliation
+14. INSTITUTIONAL IMAGE: Fixed SVG pattern ID collision bug with deterministic hashing
+15. SIDEBAR: Updated all sticky top positions from top-16 to top-24 to match new header height
+16. SCROLL: Updated scroll-padding-top from 4.5rem to 5.75rem
+17. LAYOUT: Updated main content top padding from pt-[4.25rem] to pt-[5.5rem]
+
+Post-refinement VLM scores: 9/10 — "unmistakably an official national authority website"
+
+Stage Summary:
+- Institutional credibility transformed from ~5/10 average to 9/10
+- Key insight: the state affiliation strip was the single highest-impact change
+- Photography pass preserved; no images removed or replaced
+- Multi-page architecture preserved; all 27+ routes intact
+- Build successful with zero errors

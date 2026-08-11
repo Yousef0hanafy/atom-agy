@@ -60,7 +60,7 @@ export default async function CenterDetailPage({ params }: PageProps) {
             </p>
 
             {/* Divisions */}
-            <div className="mt-12 border border-border bg-section-alt p-6 sm:p-8">
+            <div className="mt-10 border border-border bg-section-alt p-5 sm:p-6">
               <SectionHeading title="الأقسام والوحدات" centered={false} />
               <div className="space-y-4">
                 {center.divisions.map((division) => (
@@ -80,7 +80,7 @@ export default async function CenterDetailPage({ params }: PageProps) {
             </div>
 
             {/* Research areas */}
-            <div className="mt-12">
+            <div className="mt-10">
               <SectionHeading title="مجالات البحث" centered={false} />
               <ul className="space-y-2.5">
                 {center.researchAreas.map((area) => (
@@ -101,7 +101,7 @@ export default async function CenterDetailPage({ params }: PageProps) {
 
           {/* Sidebar — 1/3 */}
           <aside className="lg:border-r lg:border-border lg:pr-5">
-            <div className="sticky top-16 space-y-8">
+            <div className="sticky top-24 space-y-7">
               {/* Quick facts */}
               <div className="border border-border bg-section-alt p-4">
                 <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">

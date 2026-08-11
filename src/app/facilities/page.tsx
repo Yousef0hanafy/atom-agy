@@ -26,17 +26,16 @@ export default function FacilitiesPage() {
         <div className="mx-auto max-w-4xl">
           {facilities.map((facility, index) => {
             const isEven = index % 2 === 1;
-            const fallbackAbbr = facility.slug.slice(0, 4).toUpperCase();
             const center = getCenter(facility.centerSlug);
             const facilityImage = getImageForEntity(facility.slug);
 
             return (
               <div
                 key={facility.slug}
-                className={`py-7 ${index < facilities.length - 1 ? 'border-b border-border' : ''}`}
+                className={`py-6 ${index < facilities.length - 1 ? 'border-b border-border' : ''}`}
               >
                 <div
-                  className={`flex flex-col gap-6 ${
+                  className={`flex flex-col gap-5 ${
                     isEven
                       ? 'lg:flex-row-reverse'
                       : 'lg:flex-row'
@@ -47,8 +46,7 @@ export default function FacilitiesPage() {
                       alt={facilityImage?.altAr || facility.nameAr}
                       aspectRatio={facilityImage?.aspectRatio || '16:9'}
                       src={facilityImage?.src}
-                      fallback="geometric"
-                      fallbackContent={fallbackAbbr}
+                      fallback="solid"
                     />
                   </div>
 

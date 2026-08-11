@@ -24,6 +24,15 @@ const aspectClasses: Record<AspectRatio, string> = {
   "1:1": "aspect-square",
 };
 
+// Simple deterministic hash for SVG pattern IDs (no runtime random)
+function simpleHash(str: string): string {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
+  }
+  return Math.abs(hash).toString(36);
+}
+
 export function InstitutionalImage({
   src,
   alt,
@@ -34,7 +43,8 @@ export function InstitutionalImage({
   className = "",
   unoptimized = false,
 }: InstitutionalImageProps) {
-  const baseClass = `relative overflow-hidden bg-primary/[0.06] ${aspectClasses[aspectRatio]} ${className}`;
+  const baseClass = `relative overflow-hidden bg-primary/[0.04] ${aspectClasses[aspectRatio]} ${className}`;
+  const patternId = `ig-${simpleHash(fallbackContent || "default")}`;
 
   if (src) {
     return (
@@ -62,15 +72,24 @@ export function InstitutionalImage({
     );
   }
 
+  // Fallback: Solid institutional surface
+  if (fallback === "solid") {
+    return (
+      <div className={`${baseClass} bg-primary/[0.08]`}>
+        {overlay && <div className="absolute inset-0 bg-primary/65" />}
+      </div>
+    );
+  }
+
   // Fallback: Geometric scientific pattern
   if (fallback === "geometric") {
     return (
-      <div className={`${baseClass} flex items-center justify-center`}>
-        <div className="absolute inset-0 opacity-[0.03]">
+      <div className={`${baseClass} bg-primary/[0.04]`}>
+        <div className="absolute inset-0 opacity-[0.025]">
           <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern
-                id={`grid-${fallbackContent || "default"}`}
+                id={patternId}
                 width="40"
                 height="40"
                 patternUnits="userSpaceOnUse"
@@ -87,18 +106,10 @@ export function InstitutionalImage({
             <rect
               width="100%"
               height="100%"
-              fill={`url(#grid-${fallbackContent || "default"})`}
+              fill={`url(#${patternId})`}
             />
           </svg>
         </div>
-        {fallbackContent && (
-          <span
-            className="relative font-[family-name:var(--font-sans)] text-3xl font-bold text-primary/[0.07] sm:text-5xl lg:text-6xl"
-            dir="ltr"
-          >
-            {fallbackContent}
-          </span>
-        )}
         {overlay && <div className="absolute inset-0 bg-primary/65" />}
       </div>
     );
@@ -123,7 +134,6 @@ export function InstitutionalImage({
     );
   }
 
-  // Fallback: Solid
   return (
     <div className={`${baseClass} bg-primary`}>
       {overlay && <div className="absolute inset-0 bg-primary/40" />}

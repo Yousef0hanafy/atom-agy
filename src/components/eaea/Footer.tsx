@@ -5,9 +5,9 @@ import { footerLinks } from '@/data/navigation';
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.08] bg-[#0a2a1f]">
-      {/* Top section — 3 columns on desktop, compact on mobile */}
-      <div className="section-container py-8 lg:py-10">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
+      {/* Main footer content */}
+      <div className="section-container py-7 lg:py-9">
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
           {/* Identity */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2.5">
@@ -24,22 +24,23 @@ export function Footer() {
                 <p className="text-[0.8125rem] font-bold leading-tight text-white">
                   هيئة الطاقة الذرية المصرية
                 </p>
-                <p className="text-[0.625rem] text-white/35 leading-tight" dir="ltr">
+                <p className="text-[0.625rem] text-white/30 leading-tight" dir="ltr">
                   Egyptian Atomic Energy Authority
                 </p>
               </div>
             </div>
-            <p className="mt-3 text-[0.75rem] leading-relaxed text-white/40 max-w-xs">
-              الهيئة المصرية الرائدة في البحث والتطوير في التطبيقات السلمية للطاقة الذرية منذ ١٩٥٥.
+            <p className="mt-2.5 text-[0.75rem] leading-relaxed text-white/40 max-w-xs">
+              هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة.
+              تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي.
             </p>
           </div>
 
           {/* About Links */}
           <div>
-            <h4 className="mb-3 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/50">
+            <h4 className="mb-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/50">
               عن الهيئة
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-1.5">
               {footerLinks.about.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -53,12 +54,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Units Links + Contact combined */}
+          {/* Units Links */}
           <div>
-            <h4 className="mb-3 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/50">
+            <h4 className="mb-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/50">
               الوحدات والخدمات
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-1.5">
               {footerLinks.units.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -80,12 +81,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact — compact */}
+          {/* Contact */}
           <div className="sm:col-span-2 lg:col-span-auto">
-            <h4 className="mb-3 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/50">
+            <h4 className="mb-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/50">
               التواصل
             </h4>
-            <div className="space-y-1.5 text-[0.75rem] text-white/40">
+            <div className="space-y-1 text-[0.75rem] text-white/40">
               <p>٣ شارع أحمد الزمر، مدينة نصر، القاهرة</p>
               <p dir="ltr" className="text-right">info@eaea.org.eg</p>
             </div>
@@ -95,7 +96,7 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/[0.06]">
-        <div className="section-container flex items-center justify-between py-4">
+        <div className="section-container flex items-center justify-between py-3">
           <p className="text-[0.6875rem] text-white/25">
             © {new Date().getFullYear()} هيئة الطاقة الذرية المصرية — جميع الحقوق محفوظة
           </p>

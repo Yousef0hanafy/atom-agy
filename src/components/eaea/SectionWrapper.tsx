@@ -9,7 +9,7 @@ export function SectionWrapper({ children, id, alt = false, className = "" }: Se
   return (
     <section
       id={id}
-      className={`py-12 sm:py-14 lg:py-16 ${alt ? "bg-section-alt" : "bg-background"} ${className}`}
+      className={`py-10 sm:py-12 lg:py-14 ${alt ? "bg-section-alt" : "bg-background"} ${className}`}
     >
       <div className="section-container">{children}</div>
     </section>

@@ -6,20 +6,13 @@ import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { getEaeaImage } from '@/data/images';
 
 export const metadata: Metadata = {
-  title: 'نبذة عن الهيئة',
+   title: 'نبذة عن الهيئة',
   description:
     'هيئة الطاقة الذرية المصرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة. تأسست عام 1955 كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.',
 };
 
-const keyFacts = [
-  'أول كيان نووي عربي (1955)',
-  '4 مراكز بحثية متخصصة',
-  '10+ منشآت نشطة',
-  '9 مجالات خدمية',
-];
-
 export default function AboutPage() {
-  const heroImage = getEaeaImage('etrr2-building-exterior');
+   const heroImage = getEaeaImage('eaea-laboratory-inshas');
 
   return (
     <>
@@ -29,7 +22,7 @@ export default function AboutPage() {
         breadcrumb={[{ label: 'عن الهيئة', href: '/about' }]}
       />
 
-      {/* Institutional photograph */}
+      {/* Institutional photograph — use lab photo instead of repeating ETRR-2 */}
       {heroImage && (
         <SectionWrapper className="!py-0">
           <InstitutionalImage
@@ -37,6 +30,9 @@ export default function AboutPage() {
             alt={heroImage.altAr}
             aspectRatio="16:9"
           />
+          <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
+            فريق عمل داخل أحد معامل المجمع النووي في أنشاص — المصدر: {heroImage.attribution}
+          </p>
         </SectionWrapper>
       )}
 
@@ -47,7 +43,7 @@ export default function AboutPage() {
             title="هوية الهيئة"
             subtitle="الكيان المؤسسي الرائد في التطبيقات السلمية للطاقة الذرية في مصر"
           />
-          <div className="space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
+          <div className="space-y-3.5 text-[0.875rem] leading-[1.9] text-foreground/90">
             <p>
               هيئة الطاقة الذرية المصرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة
               الكهرباء والطاقة المتجددة. تأسست عام 1955 لتكون أول كيان نووي في العالم
@@ -63,32 +59,25 @@ export default function AboutPage() {
         </div>
       </SectionWrapper>
 
-      {/* Section 2: Key Facts Strip */}
-      <section className="bg-primary py-6 sm:py-8">
+      {/* Section 2: Key Facts — institutional strip */}
+      <section className="bg-primary py-5 sm:py-6">
         <div className="section-container">
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-0">
-            {keyFacts.map((fact, i) => (
-              <div
-                key={fact}
-                className="flex items-center gap-4 sm:gap-0"
-              >
-                <span className="text-[0.8125rem] font-semibold text-white sm:text-[0.875rem]">
-                  {fact}
-                </span>
-                {i < keyFacts.length - 1 && (
-                  <span
-                    className="hidden h-4 w-px bg-gold sm:block"
-                    aria-hidden="true"
-                  />
-                )}
-                {i < keyFacts.length - 1 && (
-                  <span
-                    className="block h-px w-8 bg-gold/30 sm:hidden"
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
-            ))}
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-10">
+            <span className="text-[0.8125rem] text-white/75">
+              <span className="font-bold text-white">١٩٥٥</span> — سنة التأسيس
+            </span>
+            <span className="hidden h-3.5 w-px bg-gold/40 sm:block" aria-hidden="true" />
+            <span className="text-[0.8125rem] text-white/75">
+              <span className="font-bold text-white">٤</span> مراكز بحثية
+            </span>
+            <span className="hidden h-3.5 w-px bg-gold/40 sm:block" aria-hidden="true" />
+            <span className="text-[0.8125rem] text-white/75">
+              <span className="font-bold text-white">١٠+</span> منشآت
+            </span>
+            <span className="hidden h-3.5 w-px bg-gold/40 sm:block" aria-hidden="true" />
+            <span className="text-[0.8125rem] text-white/75">
+              <span className="font-bold text-white">٩</span> مجالات خدمية
+            </span>
           </div>
         </div>
       </section>
@@ -100,7 +89,7 @@ export default function AboutPage() {
             title="الرؤية المؤسسية والتفويض"
             subtitle="الريادة في البحث والتطوير في التطبيقات السلمية للطاقة الذرية"
           />
-          <div className="space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
+          <div className="space-y-3.5 text-[0.875rem] leading-[1.9] text-foreground/90">
             <p>
               تضطلع هيئة الطاقة الذرية المصرية بمهمة الريادة في البحث والتطوير في
               التطبيقات السلمية للطاقة الذرية. تُمارس الهيئة اختصاصاتها كجهة حكومية ذات

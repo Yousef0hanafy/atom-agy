@@ -63,7 +63,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </p>
 
             {/* Beneficiaries */}
-            <div className="mt-12 border border-border bg-section-alt p-6 sm:p-8">
+            <div className="mt-10 border border-border bg-section-alt p-6 sm:p-8">
               <SectionHeading title="المستفيدون" centered={false} />
               <ul className="space-y-2.5">
                 {service.beneficiaries.map((b) => (
@@ -83,7 +83,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             {/* Key metrics */}
             {service.keyMetrics.length > 0 && (
-              <div className="mt-12">
+              <div className="mt-10">
                 <SectionHeading title="مؤشرات الأداء" centered={false} />
                 <div className="grid gap-3 sm:grid-cols-2">
                   {service.keyMetrics.map((metric) => (
@@ -106,7 +106,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
           {/* Sidebar — 1/3 */}
           <aside className="lg:border-r lg:border-border lg:pr-5">
-            <div className="sticky top-16 space-y-8">
+            <div className="sticky top-24 space-y-8">
               <div className="border border-border bg-section-alt p-4">
                 <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
                   معلومات سريعة
