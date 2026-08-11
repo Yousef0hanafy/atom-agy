@@ -20,7 +20,7 @@ export default function ResearchPage() {
         breadcrumb={[{ label: 'البحث والنشر', href: '/research' }]}
       />
 
-      {/* ── Section 1: Research Areas ─────────────────────────── */}
+      {/* Research Areas */}
       <SectionWrapper id="research-areas">
         <SectionHeading title="مجالات البحث الرئيسية" />
 
@@ -30,21 +30,21 @@ export default function ResearchPage() {
             return (
               <article
                 key={area.title}
-                className={`py-6 sm:py-8 ${
+                className={`py-5 ${
                   i < researchAreas.length - 1
                     ? 'border-b border-border'
                     : ''
                 }`}
               >
-                <h3 className="text-lg font-bold leading-snug text-primary sm:text-xl">
+                <h3 className="text-[0.9375rem] font-bold text-primary">
                   {area.title}
                 </h3>
                 {center && (
-                  <span className="mt-1 block text-xs font-medium text-gold">
+                  <span className="mt-0.5 block text-[0.6875rem] font-medium text-gold">
                     {center.nameAr}
                   </span>
                 )}
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p className="mt-2 text-[0.8125rem] leading-[1.8] text-foreground/75">
                   {area.description}
                 </p>
               </article>
@@ -53,24 +53,24 @@ export default function ResearchPage() {
         </div>
       </SectionWrapper>
 
-      {/* ── Section 2: AJNSA Journal ─────────────────────────── */}
+      {/* AJNSA Journal */}
       <SectionWrapper id="ajnsa" alt>
         <SectionHeading title="المجلة العربية للعلوم النووية وتطبيقاتها (AJNSA)" />
 
         <div className="mx-auto max-w-4xl">
-          <div className="border border-border bg-background p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-primary sm:text-xl">
+          <div className="border border-border p-5 sm:p-6">
+            <h3 className="text-[0.9375rem] font-bold text-primary">
               {ajnsa.nameAr}
             </h3>
-            <p className="mt-1 text-sm text-muted-foreground" dir="ltr">
+            <p className="mt-0.5 text-[0.6875rem] text-muted-foreground" dir="ltr">
               {ajnsa.nameEn}
             </p>
 
-            <p className="mt-5 text-sm leading-relaxed text-foreground sm:text-base">
+            <p className="mt-4 text-[0.8125rem] leading-[1.8] text-foreground">
               {ajnsa.description}
             </p>
 
-            <dl className="mt-6 space-y-2 border-t border-border pt-5 text-xs text-muted-foreground sm:text-sm">
+            <dl className="mt-5 space-y-1.5 border-t border-border pt-4 text-[0.75rem] text-muted-foreground">
               <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                 <dt className="font-medium text-foreground">الناشر</dt>
                 <dd className="sm:mr-auto">{ajnsa.publisher}</dd>
@@ -94,7 +94,7 @@ export default function ResearchPage() {
             </dl>
 
             {ajnsa.url && (
-              <div className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground sm:text-sm">
+              <div className="mt-4 border-t border-border pt-3 text-[0.75rem] text-muted-foreground">
                 <span className="font-medium text-foreground">العنوان الرقمي: </span>
                 <span dir="ltr" className="inline-block text-left">
                   {ajnsa.url}
@@ -105,12 +105,12 @@ export default function ResearchPage() {
         </div>
       </SectionWrapper>
 
-      {/* ── Section 3: Current Research Direction ─────────────── */}
+      {/* Current Research Direction */}
       <SectionWrapper id="current-direction">
         <SectionHeading title="اتجاه البحث الحالي" />
 
         <div className="mx-auto max-w-3xl">
-          <p className="text-base leading-loose text-muted-foreground sm:text-lg sm:leading-loose">
+          <p className="text-[0.875rem] leading-[1.9] text-foreground/80">
             تشهد الهيئة تحولًا استراتيجيًا نحو الأبحاث التطبيقية التي تُعنى بحلّ المشكلات الوطنية الملحّة. يتّجه البحث حاليًا نحو معالجة المياه من التلوث الصناعي باستخدام هيدروجيلات إشعاعية متقدمة، وتحسين فعالية الأدوية بالتكنولوجيا النانوية النووية لتحقيق توصيل دوائي موجّه يقلّل الآثار الجانبية. كذلك يمتد العمل البحثي إلى إطالة عمر السلع الزراعية الاستراتيجية عبر تقنيات التشعيع، فضلًا عن التوسع الإقليمي في تقييم مفاعلات خارجية لتبادل الخبرات وتعزيز التعاون التقني في مجال الأمان النووي.
           </p>
         </div>

@@ -32,7 +32,7 @@ export default function AboutPage() {
             title="هوية الهيئة"
             subtitle="الكيان المؤسسي الرائد في التطبيقات السلمية للطاقة الذرية في مصر"
           />
-          <div className="space-y-6 text-base leading-[1.9] text-foreground/90 sm:text-lg">
+          <div className="space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
             <p>
               هيئة الطاقة الذرية المصرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة
               الكهرباء والطاقة المتجددة. تأسست عام 1955 لتكون أول كيان نووي في العالم
@@ -49,26 +49,26 @@ export default function AboutPage() {
       </SectionWrapper>
 
       {/* Section 2: Key Facts Strip */}
-      <section className="bg-primary py-10 sm:py-12">
+      <section className="bg-primary py-6 sm:py-8">
         <div className="section-container">
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-0">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-0">
             {keyFacts.map((fact, i) => (
               <div
                 key={fact}
-                className="flex items-center gap-6 sm:gap-0"
+                className="flex items-center gap-4 sm:gap-0"
               >
-                <span className="text-center text-sm font-semibold text-white sm:text-base lg:text-lg">
+                <span className="text-[0.8125rem] font-semibold text-white sm:text-[0.875rem]">
                   {fact}
                 </span>
                 {i < keyFacts.length - 1 && (
                   <span
-                    className="hidden h-5 w-px bg-gold sm:block"
+                    className="hidden h-4 w-px bg-gold sm:block"
                     aria-hidden="true"
                   />
                 )}
                 {i < keyFacts.length - 1 && (
                   <span
-                    className="block h-px w-12 bg-gold/40 sm:hidden"
+                    className="block h-px w-8 bg-gold/30 sm:hidden"
                     aria-hidden="true"
                   />
                 )}
@@ -85,7 +85,7 @@ export default function AboutPage() {
             title="الرؤية المؤسسية والتفويض"
             subtitle="الريادة في البحث والتطوير في التطبيقات السلمية للطاقة الذرية"
           />
-          <div className="space-y-6 text-base leading-[1.9] text-foreground/90 sm:text-lg">
+          <div className="space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
             <p>
               تضطلع هيئة الطاقة الذرية المصرية بمهمة الريادة في البحث والتطوير في
               التطبيقات السلمية للطاقة الذرية. تُمارس الهيئة اختصاصاتها كجهة حكومية ذات

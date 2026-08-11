@@ -14,22 +14,20 @@ export function SectionHeading({
   className = "",
 }: SectionHeadingProps) {
   return (
-    <div className={`mb-12 ${centered ? "text-center" : ""} ${className}`}>
+    <div className={`mb-8 ${centered ? "text-center" : ""} ${className}`}>
       <h2
-        className={`text-2xl font-bold sm:text-3xl lg:text-4xl ${
+        className={`text-xl font-bold sm:text-2xl lg:text-[1.625rem] ${
           light ? "text-white" : "text-primary"
         }`}
       >
         {title}
       </h2>
-      <div
-        className={`gold-line mt-4 ${centered ? "mx-auto" : ""}`}
-        aria-hidden="true"
-      />
+      {!centered && <div className="gold-line mt-3" aria-hidden="true" />}
+      {centered && <div className="gold-line mt-3 mx-auto" aria-hidden="true" />}
       {subtitle && (
         <p
-          className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            light ? "text-white/70" : "text-muted-foreground"
+          className={`mt-3 text-[0.875rem] leading-relaxed sm:text-[0.9375rem] ${
+            light ? "text-white/60" : "text-muted-foreground"
           }`}
         >
           {subtitle}

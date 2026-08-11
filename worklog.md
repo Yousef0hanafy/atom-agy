@@ -169,3 +169,43 @@ Stage Summary:
 - Data layer: 7 data files, all content from Knowledge Base
 - Cross-linking: Service ↔ Facility ↔ Center throughout
 - Design: Institutional Gravity — deep green + gold, RTL, restrained, authoritative
+
+---
+Task ID: 16
+Agent: Main (Lead Art Director)
+Task: Visual Refinement Pass 1 — Governmental & Institutional Credibility
+
+Work Log:
+- VLM audit of 8 screenshots (desktop + mobile) identified key credibility gaps:
+  - Header too thin, no logo, 'E' badge looked like debug artifact (VLM: 7.2/10 homepage, 6.5/10 centers, 5/10 contact)
+  - Hero section: 40-50% dead space on desktop, criminally empty on mobile
+  - Page banners: 96-192px wasted vertical space
+  - `rounded-lg` and `rounded-full` throughout: SaaS/startup feel, not governmental
+  - Contact page: icon-grid with rounded-lg containers = generic corporate
+  - Org chart boxes: rounded-lg = tech startup
+  - SectionHeading: excessive bottom margin (mb-12), oversized type
+  - SectionWrapper: excessive padding (py-16 to py-24)
+  - Typography: too large, too much variation
+  - Footer: 4-column vertical stacking on mobile = too long
+- Refactored 22 files (500 additions, 526 deletions)
+- Build: 0 errors, 36/36 static pages generated
+
+Key Changes:
+- Header: gold accent line at top, real EAEA logo (36px), compact height (56px), smaller nav type (13px semibold), bottom border separator, English name dimmed (white/45)
+- Footer: 3+1 column grid, logo in footer, uppercase section labels, compact type (11-12px), domain in bottom bar, no vertical stacking
+- PageBanner: reduced from py-16/20/24 to py-8/10/12, tighter breadcrumb (py-2.5, 12px type)
+- SectionWrapper: reduced from py-16/20/24 to py-12/14/16
+- SectionHeading: reduced from text-2xl/3xl/4xl to text-xl/2xl/1.625rem, mb-12→mb-8, tighter gold line
+- Homepage hero: reduced from pt-28/36/44 pb-16/24/32 to pt-6/8/10 pb-10/14/16, facts inline instead of separate strip
+- All `rounded-lg` removed: org chart boxes, icon containers, structure list, center year badges
+- All `rounded-full` removed: timeline year badges, center year badges
+- Contact page: replaced icon-grid with structured definition list (border table)
+- Typography: reduced all type sizes by ~1-2 steps, tightened line-heights
+- Gold line: w-16→w-12, h-0.5→h-[2px]
+- InstitutionalImage: fallback text opacity reduced from /8 to /7, removed implicit rounded corners
+- Mobile: hero padding massively reduced, all sections tighter, footer compact
+
+Stage Summary:
+- All changes targeted at institutional credibility: sharper geometry, tighter spacing, smaller type, real logo, denser layout
+- No new features, no architecture changes, no new dependencies
+- Design system preserved, just recalibrated toward governmental authority rather than modern SaaS aesthetics

@@ -17,157 +17,127 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero — Institutional Declaration */}
-      <section className="relative bg-primary pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-32">
+      <section className="relative bg-primary pb-10 pt-6 sm:pb-14 sm:pt-8 lg:pb-16 lg:pt-10">
         <div className="section-container relative">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+          <div className="max-w-2xl">
+            <h1 className="text-[1.75rem] font-extrabold leading-[1.35] text-white sm:text-[2.25rem] lg:text-4xl">
               هيئة الطاقة الذرية المصرية
             </h1>
-            <p className="mt-2 text-sm font-medium tracking-wide text-gold-light" dir="ltr">
+            <p className="mt-1.5 text-[0.8125rem] font-medium tracking-wide text-gold-light" dir="ltr">
               Egyptian Atomic Energy Authority
             </p>
-            <div className="gold-line mt-6" />
-            <p className="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl">
+            <div className="gold-line mt-4" />
+            <p className="mt-4 text-[0.875rem] leading-[1.85] text-white/75 sm:text-[0.9375rem]">
               الريادة في مجالات البحث والتطوير الوطني في التطبيقات السلمية
               للطاقة الذرية، ونقل التكنولوجيا لخدمة الصحة والزراعة والصناعة
-              والبيئة.
+              والبيئة. تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي.
             </p>
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-              <span className="border-b border-gold/30 pb-0.5 text-white/70 transition-colors hover:border-gold hover:text-white/90">
-                أول كيان نووي في العالم العربي
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.75rem]">
+              <span className="text-white/50">
+                <span className="font-semibold text-white/70">١٩٥٥</span> — سنة التأسيس
               </span>
-              <span className="hidden sm:inline text-white/30" aria-hidden="true">·</span>
-              <span className="border-b border-gold/30 pb-0.5 text-white/70 transition-colors hover:border-gold hover:text-white/90">
-                أكثر من سبعين عامًا من البحث العلمي
+              <span className="hidden sm:inline text-white/20" aria-hidden="true">·</span>
+              <span className="text-white/50">
+                <span className="font-semibold text-white/70">٤</span> مراكز بحثية
               </span>
-              <span className="hidden sm:inline text-white/30" aria-hidden="true">·</span>
-              <span className="border-b border-gold/30 pb-0.5 text-white/70 transition-colors hover:border-gold hover:text-white/90">
-                أربعة مراكز بحثية متخصصة
+              <span className="hidden sm:inline text-white/20" aria-hidden="true">·</span>
+              <span className="text-white/50">
+                <span className="font-semibold text-white/70">٩</span> مجالات خدمية
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Institutional Overview */}
+      {/* Centers Preview — Editorial rows */}
       <SectionWrapper>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-base leading-relaxed text-foreground sm:text-lg">
-            هيئة الطاقة الذرية المصرية هي هيئة حكومية ذات شخصية اعتبارية تتبع
-            وزارة الكهرباء والطاقة المتجددة. تأسست عام ١٩٥٥ لتكون أول كيان نووي
-            في العالم العربي وثاني كيان نووي في قارة أفريقيا. تضم الهيئة أربعة
-            مراكز بحثية متخصصة في أنشاص ومدينة نصر، وتُقدّم تسعة مجالات خدمية
-            تُغطّي قطاعات الصحة والزراعة والصناعة والبيئة.
-          </p>
-        </div>
-      </SectionWrapper>
-
-      {/* Key Facts Strip */}
-      <section className="border-y border-gold/20 bg-primary py-8">
-        <div className="section-container">
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-            {[
-              { value: "1955", label: "سنة التأسيس" },
-              { value: "4", label: "مراكز بحثية" },
-              { value: "10+", label: "منشآت نشطة" },
-              { value: "9", label: "مجالات خدمية" },
-            ].map((fact) => (
-              <div key={fact.label} className="text-center">
-                <p className="text-2xl font-extrabold text-white sm:text-3xl">{fact.value}</p>
-                <p className="mt-1 text-xs font-medium text-white/50">{fact.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Centers Preview */}
-      <SectionWrapper alt>
-        <div className="mb-10 flex items-end justify-between">
+        <div className="mb-6 flex items-end justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-primary sm:text-3xl">المراكز البحثية</h2>
-            <div className="gold-line mt-3" />
+            <h2 className="text-xl font-bold text-primary sm:text-2xl">المراكز البحثية</h2>
+            <div className="gold-line mt-2.5" />
           </div>
           <Link
             href="/centers"
-            className="hidden items-center gap-1 text-sm font-medium text-primary sm:flex"
+            className="hidden items-center gap-1 text-[0.8125rem] font-medium text-primary sm:flex"
           >
             جميع المراكز
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-3.5 w-3.5" />
           </Link>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {centers.map((center) => (
             <Link
               key={center.slug}
               href={`/centers/${center.slug}`}
-              className="group block border border-border transition-colors hover:bg-section-alt"
+              className="group block border border-border transition-colors hover:border-primary/20"
             >
               <InstitutionalImage
                 aspectRatio="16:9"
                 fallback="geometric"
                 fallbackContent={center.abbr}
               />
-              <div className="p-5">
-                <div className="mb-2 flex items-start justify-between">
+              <div className="p-4">
+                <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-xs font-medium tracking-wide text-gold">
+                    <span className="text-[0.6875rem] font-semibold tracking-wide text-gold">
                       {center.abbr}
                     </span>
-                    <h3 className="mt-0.5 text-lg font-bold text-foreground">
+                    <h3 className="mt-0.5 text-[0.9375rem] font-bold text-foreground">
                       {center.nameAr}
                     </h3>
-                    <p className="text-xs text-muted-foreground" dir="ltr">
+                    <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">
                       {center.nameEn}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
+                  <span className="shrink-0 bg-primary/[0.05] px-2 py-0.5 text-[0.6875rem] font-medium text-primary">
                     {center.year}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">{center.location}</p>
-                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-[0.75rem] leading-[1.8] text-muted-foreground line-clamp-2">
                   {center.description}
+                </p>
+                <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
+                  {center.location}
                 </p>
               </div>
             </Link>
           ))}
         </div>
-        <div className="mt-6 text-center sm:hidden">
+        <div className="mt-4 text-center sm:hidden">
           <Link
             href="/centers"
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary"
+            className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
           >
             جميع المراكز
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-3.5 w-3.5" />
           </Link>
         </div>
       </SectionWrapper>
 
-      {/* Featured Capabilities — 3 Editorial Blocks */}
-      <SectionWrapper>
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold text-primary sm:text-3xl">خدمات استراتيجية</h2>
-          <div className="gold-line mt-3" />
-          <p className="mt-4 text-base text-muted-foreground">
+      {/* Featured Capabilities — Editorial List */}
+      <SectionWrapper alt>
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-primary sm:text-2xl">خدمات استراتيجية</h2>
+          <div className="gold-line mt-2.5" />
+          <p className="mt-3 text-[0.8125rem] text-muted-foreground">
             ثلاث خدمات تمثّل أبرز إسهامات الهيئة في خدمة المجتمع المصري
           </p>
         </div>
-        <div className="mx-auto max-w-4xl space-y-8">
+        <div className="mx-auto max-w-4xl">
           {medicalIsotopes && (
             <Link
               href={`/services/${medicalIsotopes.slug}`}
-              className="group block border-b border-border pb-8"
+              className="group block border-b border-border py-5 first:pt-0"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-foreground">
+                  <h3 className="text-[0.9375rem] font-bold text-foreground">
                     {medicalIsotopes.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-[0.8125rem] leading-[1.85] text-muted-foreground">
                     {medicalIsotopes.summary}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-4 text-xs">
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem]">
                     {medicalIsotopes.keyMetrics.map((m) => (
                       <span key={m.label}>
                         <span className="font-bold text-foreground">{m.value}</span>{" "}
@@ -176,24 +146,24 @@ export default function HomePage() {
                     ))}
                   </div>
                 </div>
-                <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                <ChevronLeft className="mt-0.5 h-4 w-4 shrink-0 text-border transition-colors group-hover:text-primary" />
               </div>
             </Link>
           )}
           {customsInspection && (
             <Link
               href={`/services/${customsInspection.slug}`}
-              className="group block border-b border-border pb-8"
+              className="group block border-b border-border py-5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-foreground">
+                  <h3 className="text-[0.9375rem] font-bold text-foreground">
                     {customsInspection.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-[0.8125rem] leading-[1.85] text-muted-foreground">
                     {customsInspection.summary}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-4 text-xs">
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem]">
                     {customsInspection.keyMetrics.map((m) => (
                       <span key={m.label}>
                         <span className="font-bold text-foreground">{m.value}</span>{" "}
@@ -202,79 +172,79 @@ export default function HomePage() {
                     ))}
                   </div>
                 </div>
-                <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                <ChevronLeft className="mt-0.5 h-4 w-4 shrink-0 text-border transition-colors group-hover:text-primary" />
               </div>
             </Link>
           )}
           {wasteManagement && (
             <Link
               href={`/services/${wasteManagement.slug}`}
-              className="group block pb-4"
+              className="group block py-5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-foreground">
+                  <h3 className="text-[0.9375rem] font-bold text-foreground">
                     {wasteManagement.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-[0.8125rem] leading-[1.85] text-muted-foreground">
                     {wasteManagement.summary}
                   </p>
-                  <div className="mt-4 text-xs">
+                  <div className="mt-3 text-[0.6875rem]">
                     <span className="font-bold text-foreground">{wasteManagement.keyMetrics[0]?.value}</span>{" "}
                     <span className="text-muted-foreground">{wasteManagement.keyMetrics[0]?.label}</span>
                   </div>
                 </div>
-                <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                <ChevronLeft className="mt-0.5 h-4 w-4 shrink-0 text-border transition-colors group-hover:text-primary" />
               </div>
             </Link>
           )}
         </div>
-        <div className="mt-8 text-center">
+        <div className="mt-6 text-center">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary"
+            className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
           >
             جميع الخدمات والتطبيقات
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-3.5 w-3.5" />
           </Link>
         </div>
       </SectionWrapper>
 
-      {/* Flagship Facilities */}
-      <SectionWrapper alt>
-        <div className="mb-10 flex items-end justify-between">
+      {/* Flagship Facilities — Editorial blocks */}
+      <SectionWrapper>
+        <div className="mb-6 flex items-end justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-primary sm:text-3xl">المنشآت الرئيسية</h2>
-            <div className="gold-line mt-3" />
+            <h2 className="text-xl font-bold text-primary sm:text-2xl">المنشآت الرئيسية</h2>
+            <div className="gold-line mt-2.5" />
           </div>
           <Link
             href="/facilities"
-            className="hidden items-center gap-1 text-sm font-medium text-primary sm:flex"
+            className="hidden items-center gap-1 text-[0.8125rem] font-medium text-primary sm:flex"
           >
             جميع المنشآت
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-3.5 w-3.5" />
           </Link>
         </div>
-        <div className="mx-auto max-w-4xl space-y-10">
+        <div className="mx-auto max-w-4xl space-y-8">
           {etrr2 && (
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
-              <div className="lg:w-[50%]">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
+              <div className="lg:w-[48%]">
                 <InstitutionalImage
                   aspectRatio="16:9"
                   fallback="geometric"
                   fallbackContent="ETRR"
                 />
               </div>
-              <div className="lg:w-[50%]">
-                <span className="text-xs font-medium tracking-wide text-gold" dir="ltr">
+              <div className="lg:w-[52%]">
+                <span className="text-[0.6875rem] font-semibold tracking-wide text-gold" dir="ltr">
                   {etrr2.nameEn}
                 </span>
-                <h3 className="mt-1 text-xl font-bold text-foreground">{etrr2.nameAr}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{etrr2.location}</p>
-                <p className="mt-3 text-sm leading-relaxed text-foreground">
+                <h3 className="mt-0.5 text-[1rem] font-bold text-foreground">{etrr2.nameAr}</h3>
+                <p className="mt-0.5 text-[0.75rem] text-muted-foreground">{etrr2.location}</p>
+                <p className="mt-2 text-[0.8125rem] leading-[1.85] text-foreground/85">
                   {etrr2.description}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-muted-foreground">
                   {etrr2.specs.slice(0, 3).map((s) => (
                     <span key={s.label}>
                       <span className="font-medium text-foreground">{s.value}</span>{" "}
@@ -284,34 +254,34 @@ export default function HomePage() {
                 </div>
                 <Link
                   href={`/facilities/${etrr2.slug}`}
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary"
+                  className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
                 >
                   التفاصيل
-                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <ChevronLeft className="h-3 w-3" />
                 </Link>
               </div>
             </div>
           )}
           {rpf && (
-            <div className="border-t border-border pt-10">
-              <div className="flex flex-col gap-6 lg:flex-row-reverse lg:items-center lg:gap-10">
-                <div className="lg:w-[50%]">
+            <div className="border-t border-border pt-8">
+              <div className="flex flex-col gap-5 lg:flex-row-reverse lg:items-center lg:gap-8">
+                <div className="lg:w-[48%]">
                   <InstitutionalImage
                     aspectRatio="16:9"
                     fallback="geometric"
                     fallbackContent="RPF"
                   />
                 </div>
-                <div className="lg:w-[50%]">
-                  <span className="text-xs font-medium tracking-wide text-gold" dir="ltr">
+                <div className="lg:w-[52%]">
+                  <span className="text-[0.6875rem] font-semibold tracking-wide text-gold" dir="ltr">
                     {rpf.nameEn}
                   </span>
-                  <h3 className="mt-1 text-xl font-bold text-foreground">{rpf.nameAr}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{rpf.location}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground">
+                  <h3 className="mt-0.5 text-[1rem] font-bold text-foreground">{rpf.nameAr}</h3>
+                  <p className="mt-0.5 text-[0.75rem] text-muted-foreground">{rpf.location}</p>
+                  <p className="mt-2 text-[0.8125rem] leading-[1.85] text-foreground/85">
                     {rpf.description}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-muted-foreground">
                     {rpf.specs.slice(0, 3).map((s) => (
                       <span key={s.label}>
                         <span className="font-medium text-foreground">{s.value}</span>{" "}
@@ -321,91 +291,93 @@ export default function HomePage() {
                   </div>
                   <Link
                     href={`/facilities/${rpf.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary"
+                    className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
                   >
                     التفاصيل
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-3 w-3" />
                   </Link>
                 </div>
               </div>
             </div>
           )}
         </div>
-        <div className="mt-10 text-center sm:hidden">
+        <div className="mt-6 text-center sm:hidden">
           <Link
             href="/facilities"
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary"
+            className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
           >
             جميع المنشآت
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-3.5 w-3.5" />
           </Link>
         </div>
       </SectionWrapper>
 
-      {/* AJNSA — Research Preview */}
-      <SectionWrapper>
+      {/* Research + AJNSA Preview */}
+      <SectionWrapper alt>
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-2xl font-bold text-primary sm:text-3xl">البحث العلمي</h2>
-          <div className="gold-line mt-3" />
-          <p className="mt-6 text-base leading-relaxed text-foreground">
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-primary sm:text-2xl">البحث العلمي</h2>
+            <div className="gold-line mt-2.5" />
+          </div>
+          <p className="text-[0.875rem] leading-[1.85] text-foreground/85">
             تُوجّه الهيئة أبحاثها نحو التطبيقات العملية التي تُعالج تحديات وطنية
             في معالجة المياه وتحسين الأدوية وتطوير المواد الزراعية وحفظ التراث
             الثقافي. تصدر الهيئة المجلة العربية للعلوم النووية وتطبيقاتها (AJNSA)
             عبر بنك المعرفة المصري.
           </p>
-          <div className="mt-8 rounded-sm border border-border p-6">
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-primary/5">
-                <span className="text-xs font-bold text-primary" dir="ltr">AJNSA</span>
+          <div className="mt-6 border border-border p-5">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-primary/[0.06]">
+                <span className="text-[0.6875rem] font-bold text-primary" dir="ltr">AJNSA</span>
               </div>
               <div>
-                <h3 className="text-lg font-bold text-foreground">{ajnsa.nameAr}</h3>
-                <p className="mt-0.5 text-sm text-muted-foreground" dir="ltr">{ajnsa.nameEn}</p>
-                <p className="mt-3 text-sm leading-relaxed text-foreground">{ajnsa.description}</p>
-                <p className="mt-2 text-xs text-muted-foreground" dir="ltr">
+                <h3 className="text-[0.9375rem] font-bold text-foreground">{ajnsa.nameAr}</h3>
+                <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">{ajnsa.nameEn}</p>
+                <p className="mt-2 text-[0.8125rem] leading-[1.8] text-foreground/80">{ajnsa.description}</p>
+                <p className="mt-1.5 text-[0.6875rem] text-muted-foreground" dir="ltr">
                   ISSN: {ajnsa.issnPrint} (طباعة) — {ajnsa.issnOnline} (إلكتروني)
                 </p>
               </div>
             </div>
           </div>
-          <div className="mt-6">
+          <div className="mt-4">
             <Link
               href="/research"
-              className="inline-flex items-center gap-1 text-sm font-medium text-primary"
+              className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
             >
               البحث والنشر
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* Quality Accreditations */}
-      <SectionWrapper alt>
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold text-primary sm:text-3xl">الجودة والاعتمادات</h2>
-          <div className="gold-line mt-3" />
+      {/* Quality Accreditations — Compact strip */}
+      <SectionWrapper>
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-primary sm:text-2xl">الجودة والاعتمادات</h2>
+          <div className="gold-line mt-2.5" />
         </div>
         <div className="mx-auto max-w-4xl">
-          <div className="grid gap-6 sm:grid-cols-3">
-            <div className="border border-border p-6">
-              <h3 className="text-sm font-bold text-foreground">ISO/IEC 17025:2017</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="border border-border p-4">
+              <h3 className="text-[0.8125rem] font-bold text-foreground">ISO/IEC 17025:2017</h3>
+              <p className="mt-1.5 text-[0.75rem] leading-[1.7] text-muted-foreground">
                 المعمل المركزي للقياسات الإشعاعية — مارس ٢٠٢٤
               </p>
-              <p className="mt-2 text-xs font-medium text-gold-dark">
+              <p className="mt-1.5 text-[0.6875rem] font-medium text-gold-dark">
                 أول معمل معتمد في هذا المجال في مصر والشرق الأوسط وأفريقيا
               </p>
             </div>
-            <div className="border border-border p-6">
-              <h3 className="text-sm font-bold text-foreground">ISO 9001:2015</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                مصنع إنتاج النظائر المشعة (RPF) مع تراخيص وزارة الصحة المصرية
+            <div className="border border-border p-4">
+              <h3 className="text-[0.8125rem] font-bold text-foreground">ISO 9001:2015</h3>
+              <p className="mt-1.5 text-[0.75rem] leading-[1.7] text-muted-foreground">
+                مصنع إنتاج النظائر المشعة (RPF) مع تراخيص وزارة الصحة
               </p>
             </div>
-            <div className="border border-border p-6">
-              <h3 className="text-sm font-bold text-foreground">شبكة IAEA/WHO</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <div className="border border-border p-4">
+              <h3 className="text-[0.8125rem] font-bold text-foreground">شبكة IAEA/WHO</h3>
+              <p className="mt-1.5 text-[0.75rem] leading-[1.7] text-muted-foreground">
                 المعمل المرجعي الوطني للمعايرة الدوزيمترية — عضو شبكة المعايير الدولية
               </p>
             </div>

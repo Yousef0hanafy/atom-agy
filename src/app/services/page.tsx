@@ -29,12 +29,12 @@ export default function ServicesPage() {
             if (groupServices.length === 0) return null;
 
             return (
-              <div key={group.key} className="mb-16 last:mb-0">
-                <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-primary sm:text-3xl">
+              <div key={group.key} className="mb-12 last:mb-0">
+                <div className="mb-5">
+                  <h2 className="text-lg font-bold text-primary sm:text-xl">
                     {group.label}
                   </h2>
-                  <div className="gold-line mt-4" aria-hidden="true" />
+                  <div className="gold-line mt-2.5" aria-hidden="true" />
                 </div>
 
                 <div>
@@ -42,22 +42,22 @@ export default function ServicesPage() {
                     <Link
                       key={service.slug}
                       href={`/services/${service.slug}`}
-                      className={`group flex items-center gap-4 py-5 transition-colors hover:bg-section-alt/50 ${
+                      className={`group flex items-center gap-4 py-4 transition-colors hover:bg-section-alt/50 ${
                         idx < groupServices.length - 1
                           ? 'border-b border-border'
                           : ''
                       }`}
                     >
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-lg font-semibold text-primary">
+                        <h3 className="text-[0.875rem] font-semibold text-primary">
                           {service.title}
                         </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                        <p className="mt-1 text-[0.8125rem] leading-[1.8] text-muted-foreground line-clamp-2">
                           {service.summary}
                         </p>
                       </div>
                       <ChevronLeft
-                        className="h-5 w-5 shrink-0 text-border transition-colors group-hover:text-gold"
+                        className="h-4 w-4 shrink-0 text-border transition-colors group-hover:text-gold"
                         aria-hidden="true"
                       />
                     </Link>

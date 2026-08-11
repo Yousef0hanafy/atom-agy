@@ -31,16 +31,16 @@ export default function FacilitiesPage() {
             return (
               <div
                 key={facility.slug}
-                className={`border-b border-border py-8 ${index === facilities.length - 1 ? 'border-b-0 pb-0' : ''}`}
+                className={`py-7 ${index < facilities.length - 1 ? 'border-b border-border' : ''}`}
               >
                 <div
-                  className={`flex flex-col gap-8 ${
+                  className={`flex flex-col gap-6 ${
                     isEven
                       ? 'lg:flex-row-reverse'
                       : 'lg:flex-row'
                   }`}
                 >
-                  <div className="lg:w-[45%]">
+                  <div className="lg:w-[44%]">
                     <InstitutionalImage
                       alt={facility.nameAr}
                       aspectRatio="16:9"
@@ -49,27 +49,27 @@ export default function FacilitiesPage() {
                     />
                   </div>
 
-                  <div className="lg:w-[55%]">
-                    <h2 className="text-xl font-bold text-foreground">
+                  <div className="lg:w-[56%]">
+                    <h2 className="text-[1rem] font-bold text-foreground">
                       {facility.nameAr}
                     </h2>
-                    <p className="text-sm text-muted-foreground" dir="ltr">
+                    <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">
                       {facility.nameEn}
                     </p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="mt-0.5 text-[0.75rem] text-muted-foreground">
                       {facility.location}
                     </p>
                     {center && (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-[0.75rem] text-muted-foreground">
                         {center.nameAr}
                       </p>
                     )}
-                    <p className="mt-3 text-sm leading-relaxed text-foreground">
+                    <p className="mt-2 text-[0.8125rem] leading-[1.85] text-foreground">
                       {facility.description}
                     </p>
                     <Link
                       href={`/facilities/${facility.slug}`}
-                      className="mt-4 inline-block text-sm font-medium text-primary"
+                      className="mt-3 inline-block text-[0.8125rem] font-medium text-primary"
                     >
                       التفاصيل
                     </Link>

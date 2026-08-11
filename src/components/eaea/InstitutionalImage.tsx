@@ -29,7 +29,7 @@ export function InstitutionalImage({
   fallbackContent,
   className = '',
 }: InstitutionalImageProps) {
-  const baseClass = `relative overflow-hidden bg-primary/5 ${aspectClasses[aspectRatio]} ${className}`;
+  const baseClass = `relative overflow-hidden bg-primary/[0.06] ${aspectClasses[aspectRatio]} ${className}`;
 
   if (src) {
     return (
@@ -51,7 +51,7 @@ export function InstitutionalImage({
   if (fallback === 'geometric') {
     return (
       <div className={`${baseClass} flex items-center justify-center`}>
-        <div className="absolute inset-0 opacity-[0.04]">
+        <div className="absolute inset-0 opacity-[0.03]">
           <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id={`grid-${fallbackContent || 'default'}`} width="40" height="40" patternUnits="userSpaceOnUse">
@@ -62,7 +62,7 @@ export function InstitutionalImage({
           </svg>
         </div>
         {fallbackContent && (
-          <span className="relative font-heading text-4xl font-bold text-primary/8 sm:text-6xl lg:text-8xl">
+          <span className="relative font-[family-name:var(--font-sans)] text-3xl font-bold text-primary/[0.07] sm:text-5xl lg:text-6xl" dir="ltr">
             {fallbackContent}
           </span>
         )}
@@ -76,7 +76,7 @@ export function InstitutionalImage({
     return (
       <div className={`${baseClass} flex items-center justify-center bg-section-alt`}>
         {fallbackContent && (
-          <span className="font-heading text-5xl font-bold text-primary/10 sm:text-7xl lg:text-9xl" dir="ltr">
+          <span className="font-[family-name:var(--font-sans)] text-5xl font-bold text-primary/[0.06] sm:text-7xl lg:text-8xl" dir="ltr">
             {fallbackContent}
           </span>
         )}

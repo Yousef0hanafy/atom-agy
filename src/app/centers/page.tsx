@@ -21,12 +21,12 @@ export default function CentersPage() {
       />
 
       <SectionWrapper>
-        <div className="grid gap-8 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {centers.map((center) => (
             <Link
               key={center.slug}
               href={`/centers/${center.slug}`}
-              className="group block border border-border transition-colors hover:border-primary/30"
+              className="group block border border-border transition-colors hover:border-primary/20"
             >
               <InstitutionalImage
                 alt={center.nameAr}
@@ -34,25 +34,25 @@ export default function CentersPage() {
                 fallback="geometric"
                 fallbackContent={center.abbr}
               />
-              <div className="p-5 sm:p-6">
-                <h2 className="text-xl font-bold text-primary group-hover:text-primary/80">
+              <div className="p-4">
+                <h2 className="text-[0.9375rem] font-bold text-primary group-hover:text-primary/80">
                   {center.nameAr}
                 </h2>
-                <p className="mt-1 text-sm text-muted-foreground" dir="ltr">
+                <p className="mt-0.5 text-[0.6875rem] text-muted-foreground" dir="ltr">
                   {center.nameEn}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <span className="text-xs font-medium text-gold">
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <span className="text-[0.6875rem] font-semibold text-gold">
                     {center.abbr}
                   </span>
-                  <span className="rounded-sm border border-border bg-section-alt px-2 py-0.5 text-xs text-muted-foreground">
+                  <span className="border border-border bg-section-alt px-1.5 py-px text-[0.6875rem] text-muted-foreground">
                     {center.year}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
                   {center.location}
                 </p>
-                <p className="mt-3 text-sm leading-[1.8] text-foreground/80 line-clamp-2">
+                <p className="mt-2 text-[0.8125rem] leading-[1.8] text-foreground/80 line-clamp-2">
                   {center.description}
                 </p>
               </div>

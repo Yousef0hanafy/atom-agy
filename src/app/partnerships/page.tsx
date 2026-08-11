@@ -20,7 +20,7 @@ export default function PartnershipsPage() {
         breadcrumb={[{ label: 'التعاون', href: '/partnerships' }]}
       />
 
-      {/* ── Section 1: International Partners ──────────────────── */}
+      {/* International Partners */}
       <SectionWrapper id="international">
         <SectionHeading title="الشراكات الدولية" />
 
@@ -28,33 +28,33 @@ export default function PartnershipsPage() {
           {international.map((partner, i) => (
             <article
               key={partner.nameEn}
-              className={`py-6 sm:py-8 ${
+              className={`py-5 ${
                 i < international.length - 1 ? 'border-b border-border' : ''
               }`}
             >
-              <h3 className="text-lg font-semibold text-foreground">
+              <h3 className="text-[0.9375rem] font-semibold text-foreground">
                 {partner.nameAr}
               </h3>
-              <p className="mt-0.5 text-sm text-muted-foreground" dir="ltr">
+              <p className="mt-0.5 text-[0.6875rem] text-muted-foreground" dir="ltr">
                 {partner.nameEn}
               </p>
               {partner.country && (
-                <span className="mt-2 inline-block rounded bg-section-alt px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                <span className="mt-1.5 inline-block bg-section-alt px-2 py-px text-[0.6875rem] text-muted-foreground">
                   {partner.country}
                 </span>
               )}
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2.5 text-[0.8125rem] leading-[1.8] text-foreground/75">
                 {partner.description}
               </p>
               {partner.projects && partner.projects.length > 0 && (
-                <ul className="mt-3 space-y-1">
+                <ul className="mt-2 space-y-1">
                   {partner.projects.map((project) => (
                     <li
                       key={project}
-                      className="flex items-start gap-2 text-sm text-muted-foreground"
+                      className="flex items-start gap-2 text-[0.8125rem] text-foreground/70"
                     >
                       <span
-                        className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                        className="mt-1.5 block h-1.5 w-1.5 shrink-0 bg-gold"
                         aria-hidden="true"
                       />
                       {project}
@@ -67,7 +67,7 @@ export default function PartnershipsPage() {
         </div>
       </SectionWrapper>
 
-      {/* ── Section 2: Local Partners ──────────────────────────── */}
+      {/* Local Partners */}
       <SectionWrapper id="local" alt>
         <SectionHeading title="الشراكات المحلية" />
 
@@ -75,33 +75,33 @@ export default function PartnershipsPage() {
           {local.map((partner, i) => (
             <article
               key={partner.nameEn}
-              className={`py-6 sm:py-8 ${
+              className={`py-5 ${
                 i < local.length - 1 ? 'border-b border-border' : ''
               }`}
             >
-              <h3 className="text-lg font-semibold text-foreground">
+              <h3 className="text-[0.9375rem] font-semibold text-foreground">
                 {partner.nameAr}
               </h3>
-              <p className="mt-0.5 text-sm text-muted-foreground" dir="ltr">
+              <p className="mt-0.5 text-[0.6875rem] text-muted-foreground" dir="ltr">
                 {partner.nameEn}
               </p>
               {partner.country && (
-                <span className="mt-2 inline-block rounded bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                <span className="mt-1.5 inline-block bg-background px-2 py-px text-[0.6875rem] text-muted-foreground">
                   {partner.country}
                 </span>
               )}
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2.5 text-[0.8125rem] leading-[1.8] text-foreground/75">
                 {partner.description}
               </p>
               {partner.projects && partner.projects.length > 0 && (
-                <ul className="mt-3 space-y-1">
+                <ul className="mt-2 space-y-1">
                   {partner.projects.map((project) => (
                     <li
                       key={project}
-                      className="flex items-start gap-2 text-sm text-muted-foreground"
+                      className="flex items-start gap-2 text-[0.8125rem] text-foreground/70"
                     >
                       <span
-                        className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                        className="mt-1.5 block h-1.5 w-1.5 shrink-0 bg-gold"
                         aria-hidden="true"
                       />
                       {project}

@@ -52,7 +52,7 @@ export default function RootLayout({
         className={`${cairo.variable} ${notoSansArabic.variable} antialiased`}
       >
         <Header />
-        <main className="min-h-screen pt-16 sm:pt-18">{children}</main>
+        <main className="min-h-screen pt-[4.25rem] lg:pt-[4.375rem]">{children}</main>
         <Footer />
       </body>
     </html>

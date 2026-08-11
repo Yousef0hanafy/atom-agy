@@ -50,48 +50,46 @@ export default async function CenterDetailPage({ params }: PageProps) {
       />
 
       <SectionWrapper>
-        <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Main content — 2/3 */}
           <div className="lg:col-span-2">
             {/* Full description */}
             <SectionHeading title="نظرة عامة" centered={false} />
-            <p className="text-base leading-[2] text-foreground/90 sm:text-lg">
+            <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
               {center.descriptionLong}
             </p>
 
-            {/* Divisions — alt */}
-            <div className="mt-16 rounded-sm bg-section-alt py-10 sm:mt-20 sm:py-12">
-              <div className="px-0">
-                <SectionHeading title="الأقسام والوحدات" centered={false} />
-                <div className="space-y-6">
-                  {center.divisions.map((division) => (
-                    <div
-                      key={division.name}
-                      className="border-r-4 border-gold bg-background py-4 pr-5"
-                    >
-                      <h3 className="text-base font-bold text-primary sm:text-lg">
-                        {division.name}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">
-                        {division.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+            {/* Divisions */}
+            <div className="mt-12 border border-border bg-section-alt p-6 sm:p-8">
+              <SectionHeading title="الأقسام والوحدات" centered={false} />
+              <div className="space-y-4">
+                {center.divisions.map((division) => (
+                  <div
+                    key={division.name}
+                    className="border-r-2 border-gold py-3 pr-4"
+                  >
+                    <h3 className="text-[0.875rem] font-bold text-primary">
+                      {division.name}
+                    </h3>
+                    <p className="mt-1 text-[0.8125rem] leading-[1.8] text-foreground/75">
+                      {division.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Research areas */}
-            <div className="mt-16 sm:mt-20">
+            <div className="mt-12">
               <SectionHeading title="مجالات البحث" centered={false} />
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {center.researchAreas.map((area) => (
                   <li
                     key={area}
-                    className="flex items-start gap-3 text-base leading-[1.9] text-foreground/90"
+                    className="flex items-start gap-2.5 text-[0.875rem] leading-[1.85] text-foreground/85"
                   >
                     <span
-                      className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-gold"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold"
                       aria-hidden="true"
                     />
                     {area}
@@ -102,14 +100,14 @@ export default async function CenterDetailPage({ params }: PageProps) {
           </div>
 
           {/* Sidebar — 1/3 */}
-          <aside className="lg:border-r lg:border-border lg:pr-6">
-            <div className="sticky top-8 space-y-10">
+          <aside className="lg:border-r lg:border-border lg:pr-5">
+            <div className="sticky top-16 space-y-8">
               {/* Quick facts */}
-              <div className="bg-section-alt rounded-sm p-5">
-                <h3 className="mb-4 text-base font-bold text-primary">
+              <div className="border border-border bg-section-alt p-4">
+                <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
                   معلومات سريعة
                 </h3>
-                <dl className="space-y-3 text-sm">
+                <dl className="space-y-2.5 text-[0.8125rem]">
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted-foreground">التأسيس</dt>
                     <dd className="font-medium text-foreground">{center.year}</dd>
@@ -130,15 +128,15 @@ export default async function CenterDetailPage({ params }: PageProps) {
               {/* Related facilities */}
               {relatedFacilities.length > 0 && (
                 <div>
-                  <h3 className="mb-4 text-base font-bold text-primary">
+                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
                     المنشآت التابعة
                   </h3>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-2">
                     {relatedFacilities.map((facility) => (
                       <li key={facility.slug}>
                         <Link
                           href={`/facilities/${facility.slug}`}
-                          className="block border-b border-border pb-2.5 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
                         >
                           {facility.nameAr}
                         </Link>
@@ -151,15 +149,15 @@ export default async function CenterDetailPage({ params }: PageProps) {
               {/* Related services */}
               {relatedServices.length > 0 && (
                 <div>
-                  <h3 className="mb-4 text-base font-bold text-primary">
+                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
                     الخدمات المرتبطة
                   </h3>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-2">
                     {relatedServices.map((service) => (
                       <li key={service.slug}>
                         <Link
                           href={`/services/${service.slug}`}
-                          className="block border-b border-border pb-2.5 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
                         >
                           {service.title}
                         </Link>

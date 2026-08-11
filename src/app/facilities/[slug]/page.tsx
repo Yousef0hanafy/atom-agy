@@ -65,20 +65,19 @@ export default async function FacilityDetailPage({ params }: PageProps) {
       </SectionWrapper>
 
       <SectionWrapper>
-        <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Main content — 2/3 */}
           <div className="lg:col-span-2">
-            {/* Full description */}
             <SectionHeading title="نظرة عامة" centered={false} />
-            <p className="text-base leading-[2] text-foreground/90 sm:text-lg">
+            <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
               {facility.descriptionLong}
             </p>
 
-            {/* History — alt bg */}
+            {/* History */}
             {facility.history && (
-              <div className="mt-16 rounded-sm bg-section-alt py-10 sm:mt-20 sm:py-12">
+              <div className="mt-12 border border-border bg-section-alt p-6 sm:p-8">
                 <SectionHeading title="السياق التاريخي" centered={false} />
-                <p className="text-base leading-[2] text-foreground/90 sm:text-lg">
+                <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
                   {facility.history}
                 </p>
               </div>
@@ -86,15 +85,15 @@ export default async function FacilityDetailPage({ params }: PageProps) {
 
             {/* Technical specs */}
             {facility.specs.length > 0 && (
-              <div className="mt-16 sm:mt-20">
+              <div className="mt-12">
                 <SectionHeading title="المواصفات الفنية" centered={false} />
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   {facility.specs.map((spec) => (
-                    <div key={spec.label} className="bg-section-alt p-4">
-                      <dt className="text-sm text-muted-foreground">
+                    <div key={spec.label} className="border border-border bg-section-alt p-3.5">
+                      <dt className="text-[0.75rem] text-muted-foreground">
                         {spec.label}
                       </dt>
-                      <dd className="mt-1 font-medium text-foreground">
+                      <dd className="mt-0.5 text-[0.875rem] font-medium text-foreground">
                         {spec.value}
                       </dd>
                     </div>
@@ -105,14 +104,13 @@ export default async function FacilityDetailPage({ params }: PageProps) {
           </div>
 
           {/* Sidebar — 1/3 */}
-          <aside className="lg:border-r lg:border-border lg:pr-6">
-            <div className="sticky top-8 space-y-10">
-              {/* Quick facts */}
-              <div className="bg-section-alt rounded-sm p-5">
-                <h3 className="mb-4 text-base font-bold text-primary">
+          <aside className="lg:border-r lg:border-border lg:pr-5">
+            <div className="sticky top-16 space-y-8">
+              <div className="border border-border bg-section-alt p-4">
+                <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
                   معلومات سريعة
                 </h3>
-                <dl className="space-y-3 text-sm">
+                <dl className="space-y-2.5 text-[0.8125rem]">
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted-foreground">الموقع</dt>
                     <dd className="font-medium text-foreground text-start">
@@ -145,18 +143,17 @@ export default async function FacilityDetailPage({ params }: PageProps) {
                 </dl>
               </div>
 
-              {/* Related services */}
               {relatedServices.length > 0 && (
                 <div>
-                  <h3 className="mb-4 text-base font-bold text-primary">
+                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
                     الخدمات المرتبطة
                   </h3>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-2">
                     {relatedServices.map((service) => (
                       <li key={service.slug}>
                         <Link
                           href={`/services/${service.slug}`}
-                          className="block border-b border-border pb-2.5 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
                         >
                           {service.title}
                         </Link>

@@ -25,7 +25,7 @@ export default function HistoryPage() {
 
       {/* Section 1: Historical Eras */}
       <SectionWrapper>
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+        <div className="prose-container">
           <SectionHeading
             title="الحقب التاريخية"
             subtitle="أكثر من ستة عقود من البحث والتطوير في التطبيقات السلمية للطاقة الذرية"
@@ -34,15 +34,15 @@ export default function HistoryPage() {
             {historicalEras.map((era, i) => (
               <div
                 key={era.period}
-                className={`${i > 0 ? 'border-t border-border' : ''} py-8 first:pt-0 last:pb-0`}
+                className={`${i > 0 ? 'border-t border-border' : ''} py-6 first:pt-0 last:pb-0`}
               >
-                <h3 className="text-lg font-bold text-primary sm:text-xl">
+                <h3 className="text-[0.9375rem] font-bold text-primary">
                   {era.title}
                 </h3>
-                <span className="mt-1 inline-block text-sm font-semibold text-gold">
+                <span className="mt-0.5 inline-block text-[0.75rem] font-semibold text-gold">
                   {era.period}
                 </span>
-                <p className="mt-3 text-base leading-[1.9] text-foreground/90">
+                <p className="mt-2 text-[0.8125rem] leading-[1.85] text-foreground/90">
                   {era.description}
                 </p>
               </div>
@@ -53,7 +53,7 @@ export default function HistoryPage() {
 
       {/* Section 2: Full Timeline */}
       <SectionWrapper alt>
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+        <div className="prose-container">
           <SectionHeading
             title="الخط الزمني"
             subtitle="محطات رئيسية في مسيرة هيئة الطاقة الذرية المصرية"

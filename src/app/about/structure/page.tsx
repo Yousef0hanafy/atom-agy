@@ -25,12 +25,12 @@ export default function StructurePage() {
 
       {/* Section 1: Structure Overview */}
       <SectionWrapper>
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+        <div className="prose-container">
           <SectionHeading
             title="البنية التنظيمية"
             subtitle="تسلسل الرقابة والإشراف داخل الهيئة"
           />
-          <div className="space-y-6 text-base leading-[1.9] text-foreground/90 sm:text-lg">
+          <div className="space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
             <p>
               تتبع هيئة الطاقة الذرية المصرية وزارة الكهرباء والطاقة المتجددة، وتتوزع
               البنية التنظيمية وفق تسلسل واضح يبدأ برئاسة الهيئة التي تتولى الإشراف
@@ -38,17 +38,17 @@ export default function StructurePage() {
               الإدارية والمالية والفنية، ثم المراكز البحثية الأربعة التي تُمثل الذراع
               التشغيلي والبحثي للهيئة.
             </p>
-            <div className="rounded-lg border border-border bg-section-alt p-6 sm:p-8">
-              <div className="flex flex-col items-center gap-4 text-center sm:gap-6">
-                <div className="rounded bg-primary px-6 py-3 text-sm font-bold text-white sm:text-base">
+            <div className="border border-border bg-section-alt p-6 sm:p-8">
+              <div className="flex flex-col items-center gap-3 text-center sm:gap-5">
+                <div className="bg-primary px-6 py-2.5 text-[0.8125rem] font-bold text-white">
                   رئاسة الهيئة
                 </div>
-                <div className="h-px w-px bg-gold sm:h-6 sm:w-px" aria-hidden="true" />
-                <div className="rounded border border-primary/20 bg-background px-6 py-3 text-sm font-bold text-primary sm:text-base">
+                <div className="h-px w-px bg-gold sm:h-5 sm:w-px" aria-hidden="true" />
+                <div className="border border-primary/20 bg-background px-6 py-2.5 text-[0.8125rem] font-bold text-primary">
                   الأمانة العامة
                 </div>
-                <div className="h-px w-px bg-gold sm:h-6 sm:w-px" aria-hidden="true" />
-                <div className="text-sm font-semibold text-muted-foreground sm:text-base">
+                <div className="h-px w-px bg-gold sm:h-5 sm:w-px" aria-hidden="true" />
+                <div className="text-[0.8125rem] font-semibold text-muted-foreground">
                   المراكز البحثية الأربعة
                 </div>
               </div>
@@ -59,39 +59,36 @@ export default function StructurePage() {
 
       {/* Section 2: Centers List */}
       <SectionWrapper alt>
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+        <div className="prose-container">
           <SectionHeading
             title="المراكز البحثية"
             subtitle="الوحدات التشغيلية والبحثية الرئيسية للهيئة"
           />
-          <div className="divide-y divide-border rounded-lg border border-border bg-background">
+          <div className="divide-y divide-border border border-border bg-background">
             {centers.map((center) => (
               <Link
                 key={center.slug}
                 href={`/centers/${center.slug}`}
-                className="group block p-5 transition-colors hover:bg-section-alt sm:p-6"
+                className="group block p-4 transition-colors hover:bg-section-alt sm:p-5"
               >
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-base font-bold text-primary group-hover:text-primary/80 sm:text-lg">
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-[0.875rem] font-bold text-primary group-hover:text-primary/80">
                       {center.nameAr}
                     </h3>
-                    <span className="text-xs font-semibold text-gold">
+                    <span className="text-[0.6875rem] font-semibold text-gold">
                       {center.abbr}
                     </span>
                   </div>
-                  <p
-                    className="text-xs text-muted-foreground"
-                    dir="ltr"
-                  >
+                  <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">
                     {center.nameEn}
                   </p>
-                  <p className="text-sm leading-relaxed text-foreground/80">
+                  <p className="text-[0.8125rem] leading-[1.8] text-foreground/80">
                     {center.description}
                   </p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] text-muted-foreground">
                     <span>تأسس عام {center.year}</span>
-                    <span className="h-1 w-1 rounded-full bg-border" aria-hidden="true" />
+                    <span className="h-1 w-1 bg-border" aria-hidden="true" />
                     <span>{center.location}</span>
                   </div>
                 </div>
@@ -103,12 +100,12 @@ export default function StructurePage() {
 
       {/* Section 3: Related Entities Note */}
       <SectionWrapper>
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-          <div className="rounded-lg border border-border bg-section-alt p-5 sm:p-6">
-            <h3 className="mb-3 text-base font-bold text-primary sm:text-lg">
+        <div className="prose-container">
+          <div className="border border-border bg-section-alt p-4 sm:p-5">
+            <h3 className="mb-2 text-[0.875rem] font-bold text-primary">
               كيانات مستقلة ذات صلة
             </h3>
-            <p className="text-sm leading-[1.9] text-foreground/80 sm:text-base">
+            <p className="text-[0.8125rem] leading-[1.9] text-foreground/80">
               توجد جهات مصرية أخرى تعمل في المجال النووي لكنها مستقلة تمامًا عن هيئة
               الطاقة الذرية المصرية ولا تتبعها تنظيميًا. من بينها: الهيئة المصرية للرقابة
               النووية والإشعاعي (ENRRA) وهي جهة تنظيمية رقابية مستقلة أنشئت بالقانون رقم 7
