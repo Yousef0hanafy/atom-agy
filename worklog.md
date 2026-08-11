@@ -171,6 +171,50 @@ Stage Summary:
 - Design: Institutional Gravity — deep green + gold, RTL, restrained, authoritative
 
 ---
+Task ID: 17
+Agent: Main (Lead Architect)
+Task: Visual Refinement Pass 2 — Real Photography & Institutional Visual Evidence
+
+Work Log:
+- Searched 15+ web sources for authentic EAEA photography using web-search skill
+- Key sources queried: INVAP (ETRR-2 builder), Wikimedia Commons, Wikipedia, Al Ahram newspaper, Nawa Energy, IAEA GNSSN, SIS (State Information Service), Facebook Egyptian Cabinet, NTI
+- VLM-verified each downloaded image for authenticity (rejected 2 IAEA-sourced images that were actually of HFIR/ORNL, not ETRR-2)
+- Downloaded and verified 4 authentic images:
+  1. etrr2-building-exterior.jpg (1024x649) — ETRR-2 building at Inshas, source: Nawa Energy/INVAP
+  2. etrr2-reactor-hall.jpg (389x257) — ETRR-2 reactor hall interior, source: Wikimedia Commons/IAEA
+  3. ahram-inshas-1.jpg (590x315) — Lab personnel in protective gear, source: Al Ahram newspaper
+  4. ahram-inshas-2.jpg (600x400) — FMPP building exterior with signage, source: Al Ahram newspaper
+- Created /src/data/images.ts — typed image registry with key, src, alt (ar/en), dimensions, source, attribution, depiction, relatedEntity, alsoRepresents, aspectRatio
+- Updated InstitutionalImage component to support Next.js Image optimization (fill + sizes)
+- Updated layout.tsx with favicon (16px, 32px PNG + ICO + 180px Apple Touch Icon) from official EAEA logo
+- Integrated photography into Homepage: hero section with ETRR-2 building (dark green overlay), research section with lab photo
+- Integrated photography into Centers listing: entity-based image lookup via getImageForEntity
+- Integrated photography into Facilities listing and detail pages: entity-based image lookup, correct aspect ratios
+- Integrated photography into About page: ETRR-2 building as institutional presence
+- NRC center inherits ETRR-2 building photo via alsoRepresents system
+- HLWMC inherits FMPP building photo via alsoRepresents system
+- Fixed mobile hero: reduced from min-h-[320px] to fixed h-[220px] with overflow-hidden
+- VLM desktop review: 8.5/10 institutional credibility
+- VLM mobile review: hero height now appropriate
+- Build: 0 errors, all pages generated
+
+Image Placement Summary:
+- Homepage hero: ETRR-2 building exterior (full-bleed with dark green overlay)
+- Homepage research section: Lab photo (editorial composition with factual caption)
+- Homepage facilities: ETRR-2 reactor hall (ETRR-2 block), FMPP building (RPF block)
+- Centers page: NRC card shows ETRR-2 building, others use geometric fallback
+- Facilities page: ETRR-2 and FMPP show real photos, others use fallbacks
+- Facility details: ETRR-2 shows reactor hall, FMPP shows building, others use fallbacks
+- About page: ETRR-2 building as institutional presence
+
+Stage Summary:
+- 4 authentic photographs integrated from 3 authoritative sources (Nawa Energy/INVAP, Wikimedia, Al Ahram)
+- Centralized image registry means replacing images requires data changes only, not component edits
+- Fallback hierarchy preserved: real photo > geometric pattern > typographic > solid
+- No fabricated images, no stock photography, no AI-generated imagery
+- VLM credibility score improved from ~6.5/10 (text-only) to 8.5/10 (with photography)
+
+---
 Task ID: 16
 Agent: Main (Lead Art Director)
 Task: Visual Refinement Pass 1 — Governmental & Institutional Credibility

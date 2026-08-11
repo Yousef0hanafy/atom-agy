@@ -34,9 +34,20 @@ export const metadata: Metadata = {
     "النظائر المشعة",
     "المفاعلات البحثية",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/images/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/images/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     title: "هيئة الطاقة الذرية المصرية",
-    description: "الريادة في مجالات البحث والتطوير الوطني في التطبيقات السلمية للطاقة الذرية",
+    description:
+      "الريادة في مجالات البحث والتطوير الوطني في التطبيقات السلمية للطاقة الذرية",
     type: "website",
   },
 };
@@ -52,7 +63,9 @@ export default function RootLayout({
         className={`${cairo.variable} ${notoSansArabic.variable} antialiased`}
       >
         <Header />
-        <main className="min-h-screen pt-[4.25rem] lg:pt-[4.375rem]">{children}</main>
+        <main className="min-h-screen pt-[4.25rem] lg:pt-[4.375rem]">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

@@ -7,7 +7,8 @@ import { SectionHeading } from '@/components/eaea/SectionHeading';
 import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { facilities, getFacility } from '@/data/facilities';
 import { getCenter } from '@/data/centers';
-import { services, getService } from '@/data/services';
+import { services } from '@/data/services';
+import { getImageForEntity } from '@/data/images';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -42,6 +43,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
   const relatedServices = services.filter((s) =>
     s.facilitySlugs.includes(facility.slug)
   );
+  const facilityImage = getImageForEntity(facility.slug);
 
   return (
     <>
@@ -57,8 +59,9 @@ export default async function FacilityDetailPage({ params }: PageProps) {
       {/* Hero image */}
       <SectionWrapper className="!py-0">
         <InstitutionalImage
-          alt={facility.nameAr}
-          aspectRatio="21:9"
+          alt={facilityImage?.altAr || facility.nameAr}
+          aspectRatio={facilityImage?.aspectRatio || '21:9'}
+          src={facilityImage?.src}
           fallback="geometric"
           fallbackContent={facility.slug}
         />
@@ -66,7 +69,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
 
       <SectionWrapper>
         <div className="grid gap-10 lg:grid-cols-3 lg:gap-14">
-          {/* Main content — 2/3 */}
+          {/* Main content */}
           <div className="lg:col-span-2">
             <SectionHeading title="نظرة عامة" centered={false} />
             <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
@@ -103,7 +106,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
             )}
           </div>
 
-          {/* Sidebar — 1/3 */}
+          {/* Sidebar */}
           <aside className="lg:border-r lg:border-border lg:pr-5">
             <div className="sticky top-16 space-y-8">
               <div className="border border-border bg-section-alt p-4">

@@ -5,6 +5,7 @@ import { SectionWrapper } from '@/components/eaea/SectionWrapper';
 import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { facilities } from '@/data/facilities';
 import { getCenter } from '@/data/centers';
+import { getImageForEntity } from '@/data/images';
 
 export const metadata: Metadata = {
   title: 'المنشآت الرئيسية',
@@ -27,6 +28,7 @@ export default function FacilitiesPage() {
             const isEven = index % 2 === 1;
             const fallbackAbbr = facility.slug.slice(0, 4).toUpperCase();
             const center = getCenter(facility.centerSlug);
+            const facilityImage = getImageForEntity(facility.slug);
 
             return (
               <div
@@ -42,8 +44,9 @@ export default function FacilitiesPage() {
                 >
                   <div className="lg:w-[44%]">
                     <InstitutionalImage
-                      alt={facility.nameAr}
-                      aspectRatio="16:9"
+                      alt={facilityImage?.altAr || facility.nameAr}
+                      aspectRatio={facilityImage?.aspectRatio || '16:9'}
+                      src={facilityImage?.src}
                       fallback="geometric"
                       fallbackContent={fallbackAbbr}
                     />

@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
 import { SectionHeading } from '@/components/eaea/SectionHeading';
+import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
+import { getEaeaImage } from '@/data/images';
 
 export const metadata: Metadata = {
   title: 'نبذة عن الهيئة',
   description:
-    'هيئة الطاقة الذرية المصرية — هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة. تأسست عام 1955 كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.',
+    'هيئة الطاقة الذرية المصرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة. تأسست عام 1955 كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.',
 };
 
 const keyFacts = [
@@ -17,6 +19,8 @@ const keyFacts = [
 ];
 
 export default function AboutPage() {
+  const heroImage = getEaeaImage('etrr2-building-exterior');
+
   return (
     <>
       <PageBanner
@@ -24,6 +28,17 @@ export default function AboutPage() {
         titleEn="About EAEA"
         breadcrumb={[{ label: 'عن الهيئة', href: '/about' }]}
       />
+
+      {/* Institutional photograph */}
+      {heroImage && (
+        <SectionWrapper className="!py-0">
+          <InstitutionalImage
+            src={heroImage.src}
+            alt={heroImage.altAr}
+            aspectRatio="16:9"
+          />
+        </SectionWrapper>
+      )}
 
       {/* Section 1: Identity */}
       <SectionWrapper>

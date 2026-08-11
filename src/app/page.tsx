@@ -4,6 +4,7 @@ import { InstitutionalImage } from "@/components/eaea/InstitutionalImage";
 import { centers } from "@/data/centers";
 import { getService } from "@/data/services";
 import { getFacility } from "@/data/facilities";
+import { getEaeaImage, getImageForEntity } from "@/data/images";
 import { ajnsa } from "@/data/research";
 import { ChevronLeft } from "lucide-react";
 
@@ -14,36 +15,56 @@ export default function HomePage() {
   const etrr2 = getFacility("etrr-2");
   const rpf = getFacility("rpf");
 
+  const heroImage = getEaeaImage("etrr2-building-exterior");
+  const etrr2Image = getImageForEntity("etrr-2");
+  const rpfImage = getImageForEntity("fmpp");
+  const labImage = getEaeaImage("eaea-laboratory-inshas");
+
   return (
     <div>
-      {/* Hero — Institutional Declaration */}
-      <section className="relative bg-primary pb-10 pt-6 sm:pb-14 sm:pt-8 lg:pb-16 lg:pt-10">
-        <div className="section-container relative">
-          <div className="max-w-2xl">
-            <h1 className="text-[1.75rem] font-extrabold leading-[1.35] text-white sm:text-[2.25rem] lg:text-4xl">
-              هيئة الطاقة الذرية المصرية
-            </h1>
-            <p className="mt-1.5 text-[0.8125rem] font-medium tracking-wide text-gold-light" dir="ltr">
-              Egyptian Atomic Energy Authority
-            </p>
-            <div className="gold-line mt-4" />
-            <p className="mt-4 text-[0.875rem] leading-[1.85] text-white/75 sm:text-[0.9375rem]">
-              الريادة في مجالات البحث والتطوير الوطني في التطبيقات السلمية
-              للطاقة الذرية، ونقل التكنولوجيا لخدمة الصحة والزراعة والصناعة
-              والبيئة. تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.75rem]">
-              <span className="text-white/50">
-                <span className="font-semibold text-white/70">١٩٥٥</span> — سنة التأسيس
-              </span>
-              <span className="hidden sm:inline text-white/20" aria-hidden="true">·</span>
-              <span className="text-white/50">
-                <span className="font-semibold text-white/70">٤</span> مراكز بحثية
-              </span>
-              <span className="hidden sm:inline text-white/20" aria-hidden="true">·</span>
-              <span className="text-white/50">
-                <span className="font-semibold text-white/70">٩</span> مجالات خدمية
-              </span>
+      {/* Hero — Institutional Declaration with photographic evidence */}
+      <section className="relative bg-primary">
+        {/* Background photograph with institutional overlay */}
+        <div className="relative h-[220px] sm:h-[340px] lg:h-[440px] overflow-hidden">
+          {heroImage && (
+            <InstitutionalImage
+              src={heroImage.src}
+              alt={heroImage.altAr}
+              aspectRatio="16:9"
+              overlay={true}
+              className="!absolute inset-0 !aspect-auto !h-full"
+            />
+          )}
+          {!heroImage && (
+            <div className="absolute inset-0 bg-primary" />
+          )}
+          <div className="section-container relative z-10 flex h-full items-center">
+            <div className="max-w-2xl py-10 sm:py-14 lg:py-16">
+              <h1 className="text-[1.75rem] font-extrabold leading-[1.35] text-white sm:text-[2.25rem] lg:text-4xl">
+                هيئة الطاقة الذرية المصرية
+              </h1>
+              <p className="mt-1.5 text-[0.8125rem] font-medium tracking-wide text-gold-light" dir="ltr">
+                Egyptian Atomic Energy Authority
+              </p>
+              <div className="gold-line mt-4" />
+              <p className="mt-4 text-[0.875rem] leading-[1.85] text-white/80 sm:text-[0.9375rem]">
+                الريادة في مجالات البحث والتطوير الوطني في التطبيقات السلمية
+                للطاقة الذرية، ونقل التكنولوجيا لخدمة الصحة والزراعة والصناعة
+                والبيئة. تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.75rem]">
+                <span className="text-white/50">
+                  <span className="font-semibold text-white/70">١٩٥٥</span> — سنة التأسيس
+                </span>
+                <span className="hidden sm:inline text-white/20" aria-hidden="true">·</span>
+                <span className="text-white/50">
+                  <span className="font-semibold text-white/70">٤</span> مراكز بحثية
+                </span>
+                <span className="hidden sm:inline text-white/20" aria-hidden="true">·</span>
+                <span className="text-white/50">
+                  <span className="font-semibold text-white/70">٩</span> مجالات خدمية
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -65,43 +86,48 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
-          {centers.map((center) => (
-            <Link
-              key={center.slug}
-              href={`/centers/${center.slug}`}
-              className="group block border border-border transition-colors hover:border-primary/20"
-            >
-              <InstitutionalImage
-                aspectRatio="16:9"
-                fallback="geometric"
-                fallbackContent={center.abbr}
-              />
-              <div className="p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="text-[0.6875rem] font-semibold tracking-wide text-gold">
-                      {center.abbr}
+          {centers.map((center) => {
+            const centerImage = getImageForEntity(center.slug);
+            return (
+              <Link
+                key={center.slug}
+                href={`/centers/${center.slug}`}
+                className="group block border border-border transition-colors hover:border-primary/20"
+              >
+                <InstitutionalImage
+                  alt={center.nameAr}
+                  aspectRatio="16:9"
+                  src={centerImage?.src}
+                  fallback="geometric"
+                  fallbackContent={center.abbr}
+                />
+                <div className="p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="text-[0.6875rem] font-semibold tracking-wide text-gold">
+                        {center.abbr}
+                      </span>
+                      <h3 className="mt-0.5 text-[0.9375rem] font-bold text-foreground">
+                        {center.nameAr}
+                      </h3>
+                      <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">
+                        {center.nameEn}
+                      </p>
+                    </div>
+                    <span className="shrink-0 bg-primary/[0.05] px-2 py-0.5 text-[0.6875rem] font-medium text-primary">
+                      {center.year}
                     </span>
-                    <h3 className="mt-0.5 text-[0.9375rem] font-bold text-foreground">
-                      {center.nameAr}
-                    </h3>
-                    <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">
-                      {center.nameEn}
-                    </p>
                   </div>
-                  <span className="shrink-0 bg-primary/[0.05] px-2 py-0.5 text-[0.6875rem] font-medium text-primary">
-                    {center.year}
-                  </span>
+                  <p className="mt-2 text-[0.75rem] leading-[1.8] text-muted-foreground line-clamp-2">
+                    {center.description}
+                  </p>
+                  <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
+                    {center.location}
+                  </p>
                 </div>
-                <p className="mt-2 text-[0.75rem] leading-[1.8] text-muted-foreground line-clamp-2">
-                  {center.description}
-                </p>
-                <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
-                  {center.location}
-                </p>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
         <div className="mt-4 text-center sm:hidden">
           <Link
@@ -210,7 +236,7 @@ export default function HomePage() {
         </div>
       </SectionWrapper>
 
-      {/* Flagship Facilities — Editorial blocks */}
+      {/* Flagship Facilities — Editorial blocks with real photography */}
       <SectionWrapper>
         <div className="mb-6 flex items-end justify-between">
           <div>
@@ -230,7 +256,9 @@ export default function HomePage() {
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
               <div className="lg:w-[48%]">
                 <InstitutionalImage
+                  alt={etrr2Image?.altAr || etrr2.nameAr}
                   aspectRatio="16:9"
+                  src={etrr2Image?.src}
                   fallback="geometric"
                   fallbackContent="ETRR"
                 />
@@ -267,7 +295,9 @@ export default function HomePage() {
               <div className="flex flex-col gap-5 lg:flex-row-reverse lg:items-center lg:gap-8">
                 <div className="lg:w-[48%]">
                   <InstitutionalImage
-                    aspectRatio="16:9"
+                    alt={rpfImage?.altAr || rpf.nameAr}
+                    aspectRatio="3:2"
+                    src={rpfImage?.src}
                     fallback="geometric"
                     fallbackContent="RPF"
                   />
@@ -312,13 +342,26 @@ export default function HomePage() {
         </div>
       </SectionWrapper>
 
-      {/* Research + AJNSA Preview */}
+      {/* Research + AJNSA Preview — with lab photography */}
       <SectionWrapper alt>
         <div className="mx-auto max-w-3xl">
           <div className="mb-6">
             <h2 className="text-xl font-bold text-primary sm:text-2xl">البحث العلمي</h2>
             <div className="gold-line mt-2.5" />
           </div>
+          {/* Editorial image + text composition */}
+          {labImage && (
+            <div className="mb-8">
+              <InstitutionalImage
+                src={labImage.src}
+                alt={labImage.altAr}
+                aspectRatio="16:9"
+              />
+              <p className="mt-2 text-[0.6875rem] text-muted-foreground">
+                فريق عمل داخل أحد معامل المجمع النووي في أنشاص — المصدر: {labImage.attribution}
+              </p>
+            </div>
+          )}
           <p className="text-[0.875rem] leading-[1.85] text-foreground/85">
             تُوجّه الهيئة أبحاثها نحو التطبيقات العملية التي تُعالج تحديات وطنية
             في معالجة المياه وتحسين الأدوية وتطوير المواد الزراعية وحفظ التراث
