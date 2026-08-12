@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
 import { SectionHeading } from '@/components/eaea/SectionHeading';
+import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { centers, getCenter } from '@/data/centers';
 import { facilities, getFacility } from '@/data/facilities';
 import { services, getService } from '@/data/services';
+import { getImageForEntity } from '@/data/images';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -37,6 +39,7 @@ export default async function CenterDetailPage({ params }: PageProps) {
   const relatedServices = services.filter(
     (s) => s.centerSlugs.includes(center.slug)
   );
+  const centerImage = getImageForEntity(center.slug);
 
   return (
     <>
@@ -49,6 +52,22 @@ export default async function CenterDetailPage({ params }: PageProps) {
         ]}
       />
 
+      {/* Institutional photograph — if available for this center */}
+      {centerImage && (
+        <SectionWrapper className="!py-0">
+          <InstitutionalImage
+            src={centerImage.src}
+            alt={centerImage.altAr}
+            aspectRatio="16:9"
+          />
+          {centerImage.attribution && (
+            <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
+              المصدر: {centerImage.attribution}
+            </p>
+          )}
+        </SectionWrapper>
+      )}
+
       <SectionWrapper>
         <div className="grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Main content — 2/3 */}
@@ -59,25 +78,56 @@ export default async function CenterDetailPage({ params }: PageProps) {
               {center.descriptionLong}
             </p>
 
-            {/* Divisions */}
-            <div className="mt-10 border border-border bg-section-alt p-5 sm:p-6">
-              <SectionHeading title="الأقسام والوحدات" centered={false} />
-              <div className="space-y-4">
-                {center.divisions.map((division) => (
-                  <div
-                    key={division.name}
-                    className="border-r-2 border-gold py-3 pr-4"
-                  >
-                    <h3 className="text-[0.875rem] font-bold text-primary">
-                      {division.name}
-                    </h3>
-                    <p className="mt-1 text-[0.8125rem] leading-[1.8] text-foreground/75">
-                      {division.description}
-                    </p>
+            {/* Related facilities — with photography evidence */}
+            {relatedFacilities.length > 0 && (
+              <div className="mt-10">
+                <SectionHeading title="المنشآت التابعة" centered={false} />
+                <div className="space-y-5">
+                  {relatedFacilities.slice(0, 3).map((facility) => {
+                    const facilityImage = getImageForEntity(facility.slug);
+                    return (
+                      <Link
+                        key={facility.slug}
+                        href={`/facilities/${facility.slug}`}
+                        className="group block border border-border transition-colors hover:border-primary/20"
+                      >
+                        <div className="flex flex-col gap-4 sm:flex-row">
+                          <div className="sm:w-[40%]">
+                            <InstitutionalImage
+                              alt={facilityImage?.altAr || facility.nameAr}
+                              aspectRatio="3:2"
+                              src={facilityImage?.src}
+                              fallback="solid"
+                            />
+                          </div>
+                          <div className="sm:w-[60%] p-3.5 sm:p-0">
+                            <h3 className="text-[0.875rem] font-bold text-foreground group-hover:text-primary/80">
+                              {facility.nameAr}
+                            </h3>
+                            <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">
+                              {facility.nameEn}
+                            </p>
+                            <p className="mt-1.5 text-[0.75rem] leading-[1.8] text-foreground/80 line-clamp-3">
+                              {facility.description}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+                {relatedFacilities.length > 3 && (
+                  <div className="mt-3">
+                    <Link
+                      href="/facilities"
+                      className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
+                    >
+                      جميع المنشآت التابعة
+                    </Link>
                   </div>
-                ))}
+                )}
               </div>
-            </div>
+            )}
 
             {/* Research areas */}
             <div className="mt-10">
@@ -125,26 +175,27 @@ export default async function CenterDetailPage({ params }: PageProps) {
                 </dl>
               </div>
 
-              {/* Related facilities */}
-              {relatedFacilities.length > 0 && (
-                <div>
-                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                    المنشآت التابعة
-                  </h3>
-                  <ul className="space-y-2">
-                    {relatedFacilities.map((facility) => (
-                      <li key={facility.slug}>
-                        <Link
-                          href={`/facilities/${facility.slug}`}
-                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
-                        >
-                          {facility.nameAr}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+              {/* Divisions */}
+              <div>
+                <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
+                  الأقسام والوحدات
+                </h3>
+                <div className="space-y-3">
+                  {center.divisions.map((division) => (
+                    <div
+                      key={division.name}
+                      className="border-r-2 border-gold py-2.5 pr-4"
+                    >
+                      <h4 className="text-[0.8125rem] font-bold text-primary">
+                        {division.name}
+                      </h4>
+                      <p className="mt-0.5 text-[0.75rem] leading-[1.75] text-foreground/70">
+                        {division.description}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              )}
+              </div>
 
               {/* Related services */}
               {relatedServices.length > 0 && (

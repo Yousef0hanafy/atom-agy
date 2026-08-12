@@ -5,7 +5,7 @@ import { SectionWrapper } from '@/components/eaea/SectionWrapper';
 import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { facilities } from '@/data/facilities';
 import { getCenter } from '@/data/centers';
-import { getImageForEntity } from '@/data/images';
+import { getImageForEntity, getImageForEntityExcluding } from '@/data/images';
 
 export const metadata: Metadata = {
   title: 'المنشآت الرئيسية',
@@ -27,7 +27,12 @@ export default function FacilitiesPage() {
           {facilities.map((facility, index) => {
             const isEven = index % 2 === 1;
             const center = getCenter(facility.centerSlug);
-            const facilityImage = getImageForEntity(facility.slug);
+            // Use highest-priority image for each facility
+            // For ETRR-2, prefer the aerial view on this listing page
+            // (the detail page uses the reactor pool instead)
+            const facilityImage = facility.slug === 'etrr-2'
+              ? getImageForEntityExcluding('etrr-2', 'etrr2-reactor-pool') || getImageForEntity('etrr-2')
+              : getImageForEntity(facility.slug);
 
             return (
               <div

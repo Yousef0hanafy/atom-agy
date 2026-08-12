@@ -14,6 +14,8 @@ interface InstitutionalImageProps {
   className?: string;
   /** If true, use <img> instead of next/image (for external URLs) */
   unoptimized?: boolean;
+  /** Object position for responsive art direction (e.g., 'object-top' to prioritize signage) */
+  objectPosition?: string;
 }
 
 const aspectClasses: Record<AspectRatio, string> = {
@@ -42,6 +44,7 @@ export function InstitutionalImage({
   fallbackContent,
   className = "",
   unoptimized = false,
+  objectPosition,
 }: InstitutionalImageProps) {
   const baseClass = `relative overflow-hidden bg-primary/[0.04] ${aspectClasses[aspectRatio]} ${className}`;
   const patternId = `ig-${simpleHash(fallbackContent || "default")}`;
@@ -53,7 +56,7 @@ export function InstitutionalImage({
           <img
             src={src}
             alt={alt}
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover${objectPosition ? ` ${objectPosition}` : ''}`}
             loading="lazy"
           />
         ) : (
@@ -61,7 +64,7 @@ export function InstitutionalImage({
             src={src}
             alt={alt}
             fill
-            className="object-cover"
+            className={`object-cover${objectPosition ? ` ${objectPosition}` : ''}`}
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 800px"
           />
         )}

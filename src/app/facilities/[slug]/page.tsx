@@ -8,7 +8,7 @@ import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { facilities, getFacility } from '@/data/facilities';
 import { getCenter } from '@/data/centers';
 import { services } from '@/data/services';
-import { getImageForEntity } from '@/data/images';
+import { getImageForEntity, getEaeaImage } from '@/data/images';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -45,6 +45,12 @@ export default async function FacilityDetailPage({ params }: PageProps) {
   );
   const facilityImage = getImageForEntity(facility.slug);
 
+  // For ETRR-2, show the reactor pool on the detail page
+  // (the entrance/signage photo is used on the homepage hero)
+  const detailImage = slug === 'etrr-2'
+    ? getEaeaImage('etrr2-reactor-pool')
+    : facilityImage;
+
   return (
     <>
       <PageBanner
@@ -56,15 +62,20 @@ export default async function FacilityDetailPage({ params }: PageProps) {
         ]}
       />
 
-      {/* Hero image */}
+      {/* Hero image — documentary photograph of the actual facility */}
       <SectionWrapper className="!py-0">
         <InstitutionalImage
-          alt={facilityImage?.altAr || facility.nameAr}
-          aspectRatio={facilityImage?.aspectRatio || '21:9'}
-          src={facilityImage?.src}
+          alt={detailImage?.altAr || facility.nameAr}
+          aspectRatio={detailImage?.aspectRatio || '16:9'}
+          src={detailImage?.src}
           fallback="geometric"
           fallbackContent={facility.slug}
         />
+        {detailImage && (
+          <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
+            {detailImage.depiction.substring(0, 200)} — المصدر: {detailImage.source}
+          </p>
+        )}
       </SectionWrapper>
 
       <SectionWrapper>

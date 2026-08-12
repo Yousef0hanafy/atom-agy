@@ -6,13 +6,14 @@ import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { getEaeaImage } from '@/data/images';
 
 export const metadata: Metadata = {
-   title: 'نبذة عن الهيئة',
+  title: 'نبذة عن الهيئة',
   description:
     'هيئة الطاقة الذرية المصرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة. تأسست عام 1955 كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.',
 };
 
 export default function AboutPage() {
-   const heroImage = getEaeaImage('eaea-laboratory-inshas');
+  // Use the facility with Arabic signage — proves institutional presence
+  const heroImage = getEaeaImage('eaea-facility-signage');
 
   return (
     <>
@@ -22,16 +23,16 @@ export default function AboutPage() {
         breadcrumb={[{ label: 'عن الهيئة', href: '/about' }]}
       />
 
-      {/* Institutional photograph — use lab photo instead of repeating ETRR-2 */}
+      {/* Institutional photograph — EAEA building with Arabic signage */}
       {heroImage && (
         <SectionWrapper className="!py-0">
           <InstitutionalImage
             src={heroImage.src}
             alt={heroImage.altAr}
-            aspectRatio="16:9"
+            aspectRatio={heroImage.aspectRatio}
           />
           <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
-            فريق عمل داخل أحد معامل المجمع النووي في أنشاص — المصدر: {heroImage.attribution}
+            مباني الهيئة المصرية للطاقة الذرية — المصدر: {heroImage.source}
           </p>
         </SectionWrapper>
       )}
