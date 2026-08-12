@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
-import { SectionHeading } from '@/components/eaea/SectionHeading';
+import { EntityLink, NextSteps } from '@/components/eaea/EntityLink';
 import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { facilities, getFacility } from '@/data/facilities';
 import { getCenter } from '@/data/centers';
-import { services } from '@/data/services';
+import { services, getService } from '@/data/services';
 import { getImageForEntity, getEaeaImage } from '@/data/images';
 
 interface PageProps {
@@ -43,13 +43,21 @@ export default async function FacilityDetailPage({ params }: PageProps) {
   const relatedServices = services.filter((s) =>
     s.facilitySlugs.includes(facility.slug)
   );
-  const facilityImage = getImageForEntity(facility.slug);
 
   // For ETRR-2, show the reactor pool on the detail page
-  // (the entrance/signage photo is used on the homepage hero)
   const detailImage = slug === 'etrr-2'
     ? getEaeaImage('etrr2-reactor-pool')
-    : facilityImage;
+    : getImageForEntity(facility.slug);
+
+  // Get a second image for ETRR-2 to show breadth
+  const secondImage = slug === 'etrr-2'
+    ? getEaeaImage('etrr2-reactor-hall-ports')
+    : undefined;
+
+  // Other facilities in the same center
+  const siblingFacilities = facilities.filter(
+    (f) => f.centerSlug === facility.centerSlug && f.slug !== facility.slug
+  );
 
   return (
     <>
@@ -62,7 +70,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
         ]}
       />
 
-      {/* Hero image — documentary photograph of the actual facility */}
+      {/* Documentary photograph — establishes physical reality */}
       <SectionWrapper className="!py-0">
         <InstitutionalImage
           alt={detailImage?.altAr || facility.nameAr}
@@ -79,105 +87,113 @@ export default async function FacilityDetailPage({ params }: PageProps) {
       </SectionWrapper>
 
       <SectionWrapper>
-        <div className="grid gap-10 lg:grid-cols-3 lg:gap-14">
-          {/* Main content */}
-          <div className="lg:col-span-2">
-            <SectionHeading title="نظرة عامة" centered={false} />
-            <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
-              {facility.descriptionLong}
-            </p>
-
-            {/* History */}
-            {facility.history && (
-              <div className="mt-10 border border-border bg-section-alt p-6 sm:p-8">
-                <SectionHeading title="السياق التاريخي" centered={false} />
-                <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
-                  {facility.history}
-                </p>
-              </div>
+        <div className="mx-auto max-w-3xl">
+          {/* Quick facts strip — what is this, where, status */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.8125rem]">
+            {center && (
+              <span className="text-muted-foreground">
+                <EntityLink href={`/centers/${center.slug}`}>{center.nameAr}</EntityLink>
+              </span>
             )}
-
-            {/* Technical specs */}
-            {facility.specs.length > 0 && (
-              <div className="mt-10">
-                <SectionHeading title="المواصفات الفنية" centered={false} />
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {facility.specs.map((spec) => (
-                    <div key={spec.label} className="border border-border bg-section-alt p-3.5">
-                      <dt className="text-[0.75rem] text-muted-foreground">
-                        {spec.label}
-                      </dt>
-                      <dd className="mt-0.5 text-[0.875rem] font-medium text-foreground">
-                        {spec.value}
-                      </dd>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <span className="h-1 w-1 bg-border" aria-hidden="true" />
+            <span className="text-muted-foreground">{facility.location}</span>
+            <span className="h-1 w-1 bg-border" aria-hidden="true" />
+            <span className="text-muted-foreground">
+              الحالة:{' '}
+              <span className="font-medium text-foreground">
+                {statusMap[facility.status] || facility.status}
+              </span>
+            </span>
           </div>
 
-          {/* Sidebar */}
-          <aside className="lg:border-r lg:border-border lg:pr-5">
-            <div className="sticky top-24 space-y-8">
-              <div className="border border-border bg-section-alt p-4">
-                <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                  معلومات سريعة
-                </h3>
-                <dl className="space-y-2.5 text-[0.8125rem]">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">الموقع</dt>
-                    <dd className="font-medium text-foreground text-start">
-                      {facility.location}
-                    </dd>
-                  </div>
-                  <div className="h-px bg-border" />
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">الحالة التشغيلية</dt>
-                    <dd className="font-medium text-foreground">
-                      {statusMap[facility.status] || facility.status}
-                    </dd>
-                  </div>
-                  <div className="h-px bg-border" />
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">المركز التابع</dt>
-                    <dd className="font-medium text-foreground text-start">
-                      {center ? (
-                        <Link
-                          href={`/centers/${center.slug}`}
-                          className="transition-colors hover:text-primary"
-                        >
-                          {center.nameAr}
-                        </Link>
-                      ) : (
-                        facility.centerSlug
-                      )}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+          {/* Primary: What is this facility and why does it matter */}
+          <div className="mt-6 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
+            <p className="text-[0.9375rem] font-semibold leading-[1.85] text-foreground">
+              {facility.description}
+            </p>
+          </div>
 
-              {relatedServices.length > 0 && (
-                <div>
-                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                    الخدمات المرتبطة
-                  </h3>
-                  <ul className="space-y-2">
-                    {relatedServices.map((service) => (
-                      <li key={service.slug}>
-                        <Link
-                          href={`/services/${service.slug}`}
-                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
-                        >
-                          {service.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+          {/* Extended description — the full story */}
+          <div className="mt-6 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/85">
+            <p>{facility.descriptionLong}</p>
+          </div>
+
+          {/* Second photograph for flagship facilities */}
+          {secondImage && (
+            <div className="mt-10">
+              <InstitutionalImage
+                alt={secondImage.altAr}
+                aspectRatio={secondImage.aspectRatio}
+                src={secondImage.src}
+              />
+              <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
+                {secondImage.depiction.substring(0, 200)} — المصدر: {secondImage.source}
+              </p>
             </div>
-          </aside>
+          )}
+
+          {/* Historical context — if available */}
+          {facility.history && (
+            <div className="mt-10">
+              <h2 className="text-[0.9375rem] font-bold text-primary">
+                السياق التاريخي
+              </h2>
+              <div className="gold-line mt-2.5" aria-hidden="true" />
+              <p className="mt-5 text-[0.875rem] leading-[1.9] text-foreground/85">
+                {facility.history}
+              </p>
+            </div>
+          )}
+
+          {/* Technical specs — presented as reference, not as the main content */}
+          {facility.specs.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-[0.9375rem] font-bold text-primary">
+                المواصفات الفنية
+              </h2>
+              <div className="gold-line mt-2.5" aria-hidden="true" />
+              <dl className="mt-5 grid gap-0 border border-border sm:grid-cols-2">
+                {facility.specs.map((spec, i) => (
+                  <div
+                    key={spec.label}
+                    className={`p-3.5 ${
+                      i > 0 && i % 2 !== 0 ? 'sm:border-r-0' : ''
+                    } ${
+                      i < facility.specs.length - 1
+                        ? 'border-b sm:border-b-0'
+                        : ''
+                    } ${
+                      i % 2 === 0 ? 'border-l border-border' : ''
+                    }`}
+                  >
+                    <dd className="text-[0.875rem] font-medium text-foreground">
+                      {spec.value}
+                    </dd>
+                    <dt className="mt-0.5 text-[0.75rem] text-muted-foreground">
+                      {spec.label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
+          {/* Navigation: Services this facility enables + sibling facilities */}
+          <NextSteps
+            title="استكشف المزيد"
+            items={[
+              ...relatedServices.map((s) => ({
+                label: s.title,
+                href: `/services/${s.slug}`,
+                description: s.summary,
+              })),
+              ...siblingFacilities.slice(0, 1).map((f) => ({
+                label: f.nameAr,
+                href: `/facilities/${f.slug}`,
+                description: f.description,
+              })),
+            ]}
+          />
         </div>
       </SectionWrapper>
     </>

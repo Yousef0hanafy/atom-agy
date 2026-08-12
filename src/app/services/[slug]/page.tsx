@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
-import { SectionHeading } from '@/components/eaea/SectionHeading';
+import { EntityLink, NextSteps } from '@/components/eaea/EntityLink';
 import { services, getService, serviceCategoryGroups } from '@/data/services';
 import { getCenter } from '@/data/centers';
 import { getFacility } from '@/data/facilities';
@@ -43,6 +43,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     .map((cs) => getCenter(cs))
     .filter((c): c is NonNullable<typeof c> => c !== undefined);
 
+  // Get other services in the same group for "explore more"
+  const siblingServices = services.filter(
+    (s) => s.categoryGroup === service.categoryGroup && s.slug !== service.slug
+  );
+
   return (
     <>
       <PageBanner
@@ -54,117 +59,138 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       />
 
       <SectionWrapper>
-        <div className="grid gap-10 lg:grid-cols-3 lg:gap-14">
-          {/* Main content — 2/3 */}
-          <div className="lg:col-span-2">
-            <SectionHeading title="نظرة عامة" centered={false} />
-            <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
-              {service.description}
-            </p>
-
-            {/* Beneficiaries */}
-            <div className="mt-10 border border-border bg-section-alt p-6 sm:p-8">
-              <SectionHeading title="المستفيدون" centered={false} />
-              <ul className="space-y-2.5">
-                {service.beneficiaries.map((b) => (
-                  <li
-                    key={b}
-                    className="flex items-start gap-2.5 text-[0.875rem] leading-[1.85] text-foreground/85"
-                  >
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold"
-                      aria-hidden="true"
-                    />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Key metrics */}
-            {service.keyMetrics.length > 0 && (
-              <div className="mt-10">
-                <SectionHeading title="مؤشرات الأداء" centered={false} />
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {service.keyMetrics.map((metric) => (
-                    <div
-                      key={metric.label}
-                      className="border border-border bg-section-alt p-3.5"
-                    >
-                      <p className="text-[0.75rem] text-muted-foreground">
-                        {metric.label}
-                      </p>
-                      <p className="mt-0.5 text-[0.875rem] font-bold text-foreground">
-                        {metric.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+        <div className="mx-auto max-w-3xl">
+          {/* Primary: Category context + Description */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] text-muted-foreground">
+            <span>{groupLabel}</span>
+            <span className="h-1 w-1 bg-border" aria-hidden="true" />
+            <span>الفئة {service.category}</span>
           </div>
 
-          {/* Sidebar — 1/3 */}
-          <aside className="lg:border-r lg:border-border lg:pr-5">
-            <div className="sticky top-24 space-y-8">
-              <div className="border border-border bg-section-alt p-4">
-                <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                  معلومات سريعة
-                </h3>
-                <dl className="space-y-2.5 text-[0.8125rem]">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">الفئة</dt>
-                    <dd className="font-medium text-foreground">{service.category}</dd>
-                  </div>
-                  <div className="h-px bg-border" />
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">المجموعة</dt>
-                    <dd className="font-medium text-foreground text-start">{groupLabel}</dd>
-                  </div>
-                </dl>
-              </div>
+          <div className="mt-5 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
+            <p>{service.description}</p>
+          </div>
 
-              {relatedFacilities.length > 0 && (
-                <div>
-                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                    المنشآت المرتبطة
-                  </h3>
-                  <ul className="space-y-2">
-                    {relatedFacilities.map((facility) => (
-                      <li key={facility.slug}>
-                        <Link
-                          href={`/facilities/${facility.slug}`}
-                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
-                        >
-                          {facility.nameAr}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+          {/* Secondary: Who it serves — with editorial framing */}
+          <div className="mt-10">
+            <h2 className="text-[0.9375rem] font-bold text-primary">
+              من يستفيد من هذه الخدمة
+            </h2>
+            <div className="gold-line mt-2.5" aria-hidden="true" />
+            <div className="mt-5 space-y-2.5">
+              {service.beneficiaries.map((b) => (
+                <div
+                  key={b}
+                  className="flex items-start gap-2.5 text-[0.875rem] leading-[1.85] text-foreground/85"
+                >
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold"
+                    aria-hidden="true"
+                  />
+                  {b}
                 </div>
-              )}
-
-              {relatedCenters.length > 0 && (
-                <div>
-                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                    المراكز المرتبطة
-                  </h3>
-                  <ul className="space-y-2">
-                    {relatedCenters.map((center) => (
-                      <li key={center.slug}>
-                        <Link
-                          href={`/centers/${center.slug}`}
-                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
-                        >
-                          {center.nameAr}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              ))}
             </div>
-          </aside>
+          </div>
+
+          {/* Evidence: Key metrics — only if meaningful */}
+          {service.keyMetrics.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-[0.9375rem] font-bold text-primary">
+                مؤشرات
+              </h2>
+              <div className="gold-line mt-2.5" aria-hidden="true" />
+              <dl className="mt-5 grid gap-0 border border-border sm:grid-cols-2">
+                {service.keyMetrics.map((metric, i) => (
+                  <div
+                    key={metric.label}
+                    className={`p-3.5 ${
+                      i > 0 && i % 2 !== 0 ? 'sm:border-r-0' : ''
+                    } ${i < service.keyMetrics.length - 1 ? 'border-b sm:border-b-0' : ''} ${
+                      i % 2 === 0 ? 'border-l border-border' : ''
+                    }`}
+                  >
+                    <dd className="text-[1rem] font-bold text-foreground">
+                      {metric.value}
+                    </dd>
+                    <dt className="mt-0.5 text-[0.75rem] text-muted-foreground">
+                      {metric.label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
+          {/* Institutional context: Where this service lives */}
+          {(relatedCenters.length > 0 || relatedFacilities.length > 0) && (
+            <div className="mt-10">
+              <h2 className="text-[0.9375rem] font-bold text-primary">
+                البنية المؤسسية الداعمة
+              </h2>
+              <div className="gold-line mt-2.5" aria-hidden="true" />
+              <div className="mt-5 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/85">
+                {relatedCenters.map((center) => (
+                  <div key={center.slug}>
+                    <p>
+                      تُقدَّم هذه الخدمة عبر{' '}
+                      <EntityLink href={`/centers/${center.slug}`}>
+                        {center.nameAr}
+                      </EntityLink>
+                      {' '}
+                      ({center.abbr}) في {center.location}.
+                    </p>
+                  </div>
+                ))}
+                {relatedFacilities.length > 0 && (
+                  <div className="mt-3">
+                    <p className="text-[0.8125rem] text-muted-foreground">
+                      المنشآت المعنية:
+                    </p>
+                    <ul className="mt-2 space-y-2">
+                      {relatedFacilities.map((facility) => {
+                        const facilityCenter = getCenter(facility.centerSlug);
+                        return (
+                          <li key={facility.slug}>
+                            <Link
+                              href={`/facilities/${facility.slug}`}
+                              className="group flex items-start justify-between gap-3 border-b border-border pb-3 transition-colors hover:text-primary"
+                            >
+                              <div>
+                                <span className="text-[0.8125rem] font-semibold">
+                                  {facility.nameAr}
+                                </span>
+                                <p className="text-[0.6875rem] text-muted-foreground">
+                                  {facilityCenter?.nameAr} — {facility.location}
+                                </p>
+                              </div>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Navigation: Meaningful next steps */}
+          <NextSteps
+            title="استكشف المزيد"
+            items={[
+              ...siblingServices.slice(0, 2).map((s) => ({
+                label: s.title,
+                href: `/services/${s.slug}`,
+                description: s.summary,
+              })),
+              ...relatedCenters.slice(0, 1).map((c) => ({
+                label: c.nameAr,
+                href: `/centers/${c.slug}`,
+                description: c.description,
+              })),
+            ]}
+          />
         </div>
       </SectionWrapper>
     </>

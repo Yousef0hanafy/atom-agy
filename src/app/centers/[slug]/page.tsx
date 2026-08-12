@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
-import { SectionHeading } from '@/components/eaea/SectionHeading';
+import { EntityLink, NextSteps } from '@/components/eaea/EntityLink';
 import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { centers, getCenter } from '@/data/centers';
 import { facilities, getFacility } from '@/data/facilities';
@@ -52,7 +52,7 @@ export default async function CenterDetailPage({ params }: PageProps) {
         ]}
       />
 
-      {/* Institutional photograph — if available for this center */}
+      {/* Documentary photograph — if available for this center */}
       {centerImage && (
         <SectionWrapper className="!py-0">
           <InstitutionalImage
@@ -69,70 +69,106 @@ export default async function CenterDetailPage({ params }: PageProps) {
       )}
 
       <SectionWrapper>
-        <div className="grid gap-10 lg:grid-cols-3 lg:gap-14">
-          {/* Main content — 2/3 */}
-          <div className="lg:col-span-2">
-            {/* Full description */}
-            <SectionHeading title="نظرة عامة" centered={false} />
-            <p className="text-[0.875rem] leading-[1.9] text-foreground/90">
-              {center.descriptionLong}
+        <div className="mx-auto max-w-3xl">
+          {/* Quick facts — what is this, where, when */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.8125rem]">
+            <span className="text-gold font-semibold" dir="ltr">{center.abbr}</span>
+            <span className="h-1 w-1 bg-border" aria-hidden="true" />
+            <span className="text-muted-foreground">تأسس عام {center.year}</span>
+            <span className="h-1 w-1 bg-border" aria-hidden="true" />
+            <span className="text-muted-foreground">{center.location}</span>
+          </div>
+
+          {/* Primary: What is this center — editorial lead */}
+          <div className="mt-6 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
+            <p className="text-[0.9375rem] font-semibold leading-[1.85] text-foreground">
+              {center.description}
             </p>
+            <p>{center.descriptionLong}</p>
+          </div>
 
-            {/* Related facilities — with photography evidence */}
-            {relatedFacilities.length > 0 && (
-              <div className="mt-10">
-                <SectionHeading title="المنشآت التابعة" centered={false} />
-                <div className="space-y-5">
-                  {relatedFacilities.slice(0, 3).map((facility) => {
-                    const facilityImage = getImageForEntity(facility.slug);
-                    return (
-                      <Link
-                        key={facility.slug}
-                        href={`/facilities/${facility.slug}`}
-                        className="group block border border-border transition-colors hover:border-primary/20"
-                      >
-                        <div className="flex flex-col gap-4 sm:flex-row">
-                          <div className="sm:w-[40%]">
-                            <InstitutionalImage
-                              alt={facilityImage?.altAr || facility.nameAr}
-                              aspectRatio="3:2"
-                              src={facilityImage?.src}
-                              fallback="solid"
-                            />
-                          </div>
-                          <div className="sm:w-[60%] p-3.5 sm:p-0">
-                            <h3 className="text-[0.875rem] font-bold text-foreground group-hover:text-primary/80">
-                              {facility.nameAr}
-                            </h3>
-                            <p className="text-[0.6875rem] text-muted-foreground" dir="ltr">
-                              {facility.nameEn}
-                            </p>
-                            <p className="mt-1.5 text-[0.75rem] leading-[1.8] text-foreground/80 line-clamp-3">
-                              {facility.description}
-                            </p>
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
+          {/* Supporting: Divisions and internal structure */}
+          <div className="mt-10">
+            <h2 className="text-[0.9375rem] font-bold text-primary">
+              الأقسام والوحدات
+            </h2>
+            <div className="gold-line mt-2.5" aria-hidden="true" />
+            <div className="mt-5 space-y-4">
+              {center.divisions.map((division) => (
+                <div
+                  key={division.name}
+                  className="border-r-2 border-gold pr-4"
+                >
+                  <h3 className="text-[0.8125rem] font-bold text-primary">
+                    {division.name}
+                  </h3>
+                  <p className="mt-1 text-[0.8125rem] leading-[1.8] text-foreground/70">
+                    {division.description}
+                  </p>
                 </div>
-                {relatedFacilities.length > 3 && (
-                  <div className="mt-3">
-                    <Link
-                      href="/facilities"
-                      className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
-                    >
-                      جميع المنشآت التابعة
-                    </Link>
-                  </div>
-                )}
-              </div>
-            )}
+              ))}
+            </div>
+          </div>
 
-            {/* Research areas */}
+          {/* Evidence: Facilities — with photography and institutional links */}
+          {relatedFacilities.length > 0 && (
             <div className="mt-10">
-              <SectionHeading title="مجالات البحث" centered={false} />
-              <ul className="space-y-2.5">
+              <h2 className="text-[0.9375rem] font-bold text-primary">
+                المنشآت التابعة
+              </h2>
+              <div className="gold-line mt-2.5" aria-hidden="true" />
+              <p className="mt-4 text-[0.8125rem] leading-[1.8] text-muted-foreground">
+                يضم المركز {relatedFacilities.length} منشآت رئيسية:
+              </p>
+              <div className="mt-4 space-y-4">
+                {relatedFacilities.map((facility) => {
+                  const facilityImage = getImageForEntity(facility.slug);
+                  return (
+                    <Link
+                      key={facility.slug}
+                      href={`/facilities/${facility.slug}`}
+                      className="group block"
+                    >
+                      <div className="flex flex-col gap-4 border-b border-border pb-4 sm:flex-row">
+                        <div className="sm:w-[40%]">
+                          <InstitutionalImage
+                            alt={facilityImage?.altAr || facility.nameAr}
+                            aspectRatio="3:2"
+                            src={facilityImage?.src}
+                            fallback="solid"
+                          />
+                        </div>
+                        <div className="sm:w-[60%]">
+                          <h3 className="text-[0.8125rem] font-semibold text-foreground group-hover:text-primary">
+                            {facility.nameAr}
+                          </h3>
+                          <p className="text-[0.6875rem] text-muted-foreground">
+                            {facility.location}{' '}
+                            <span className="text-border">—</span>{' '}
+                            {facility.status === 'active' || facility.status === 'operational'
+                              ? 'نشط'
+                              : 'متوقف'}
+                          </p>
+                          <p className="mt-1.5 text-[0.75rem] leading-[1.8] text-foreground/70 line-clamp-3">
+                            {facility.description}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Research areas — integrated into editorial flow */}
+          {center.researchAreas.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-[0.9375rem] font-bold text-primary">
+                مجالات البحث
+              </h2>
+              <div className="gold-line mt-2.5" aria-hidden="true" />
+              <ul className="mt-5 space-y-2.5">
                 {center.researchAreas.map((area) => (
                   <li
                     key={area}
@@ -147,78 +183,25 @@ export default async function CenterDetailPage({ params }: PageProps) {
                 ))}
               </ul>
             </div>
-          </div>
+          )}
 
-          {/* Sidebar — 1/3 */}
-          <aside className="lg:border-r lg:border-border lg:pr-5">
-            <div className="sticky top-24 space-y-7">
-              {/* Quick facts */}
-              <div className="border border-border bg-section-alt p-4">
-                <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                  معلومات سريعة
-                </h3>
-                <dl className="space-y-2.5 text-[0.8125rem]">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">التأسيس</dt>
-                    <dd className="font-medium text-foreground">{center.year}</dd>
-                  </div>
-                  <div className="h-px bg-border" />
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">الموقع</dt>
-                    <dd className="font-medium text-foreground text-start">{center.location}</dd>
-                  </div>
-                  <div className="h-px bg-border" />
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">الاختصار</dt>
-                    <dd className="font-medium text-gold" dir="ltr">{center.abbr}</dd>
-                  </div>
-                </dl>
-              </div>
-
-              {/* Divisions */}
-              <div>
-                <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                  الأقسام والوحدات
-                </h3>
-                <div className="space-y-3">
-                  {center.divisions.map((division) => (
-                    <div
-                      key={division.name}
-                      className="border-r-2 border-gold py-2.5 pr-4"
-                    >
-                      <h4 className="text-[0.8125rem] font-bold text-primary">
-                        {division.name}
-                      </h4>
-                      <p className="mt-0.5 text-[0.75rem] leading-[1.75] text-foreground/70">
-                        {division.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Related services */}
-              {relatedServices.length > 0 && (
-                <div>
-                  <h3 className="mb-3 text-[0.8125rem] font-bold text-primary">
-                    الخدمات المرتبطة
-                  </h3>
-                  <ul className="space-y-2">
-                    {relatedServices.map((service) => (
-                      <li key={service.slug}>
-                        <Link
-                          href={`/services/${service.slug}`}
-                          className="block border-b border-border pb-2 text-[0.8125rem] font-medium text-foreground/75 transition-colors hover:text-primary"
-                        >
-                          {service.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </aside>
+          {/* Navigation: Services this center enables */}
+          <NextSteps
+            title="الخدمات المرتبطة"
+            items={
+              relatedServices.length > 0
+                ? relatedServices.map((s) => ({
+                    label: s.title,
+                    href: `/services/${s.slug}`,
+                    description: s.summary,
+                  }))
+                : [{
+                    label: 'جميع الخدمات والتطبيقات',
+                    href: '/services',
+                    description: 'تعرف على الخدمات التسع التي تقدمها الهيئة',
+                  }]
+            }
+          />
         </div>
       </SectionWrapper>
     </>

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
-import { SectionHeading } from '@/components/eaea/SectionHeading';
 
 export const metadata: Metadata = {
   title: 'التواصل',
@@ -16,15 +15,15 @@ export default function ContactPage() {
         breadcrumb={[{ label: 'التواصل', href: '/contact' }]}
       />
 
-      {/* Main Address & Info */}
-      <SectionWrapper id="main-info">
-        <SectionHeading title="المقر الرئيسي" />
-
+      {/* ═══════════════════════════════════════════════════════════
+         PRIMARY: Official contact information
+      ═══════════════════════════════════════════════════════════ */}
+      <SectionWrapper>
         <div className="mx-auto max-w-3xl">
           <div className="border border-border divide-y divide-border">
             {/* Headquarters */}
             <div className="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-center sm:gap-4">
-              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-24">المقر الرئيسي</dt>
+              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-28">المقر الرئيسي</dt>
               <dd className="text-[0.8125rem] text-foreground/80">
                 ٣ شارع أحمد الزمر، حي مدينة نصر، القاهرة
               </dd>
@@ -32,17 +31,20 @@ export default function ContactPage() {
 
             {/* Email */}
             <div className="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-start sm:gap-4">
-              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-24">البريد الإلكتروني</dt>
+              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-28">البريد الإلكتروني</dt>
               <dd className="text-[0.8125rem] text-foreground/80">
                 <p dir="ltr" className="text-right">info@eaea.org.eg</p>
-                <p className="mt-1">@eaea.org.eg للمراسلات العامة</p>
-                <p>@eaea.sci.eg للمراسلات العلمية</p>
+                <p className="mt-1 text-[0.75rem] text-muted-foreground">
+                  <span>@eaea.org.eg للمراسلات العامة</span>
+                  {' — '}
+                  <span>@eaea.sci.eg للمراسلات العلمية</span>
+                </p>
               </dd>
             </div>
 
             {/* Website */}
             <div className="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-center sm:gap-4">
-              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-24">البوابة الإلكترونية</dt>
+              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-28">البوابة الإلكترونية</dt>
               <dd className="text-[0.8125rem] text-foreground/80" dir="ltr">
                 www.eaea.org.eg
               </dd>
@@ -50,7 +52,7 @@ export default function ContactPage() {
 
             {/* Nuclear Complex */}
             <div className="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-start sm:gap-4">
-              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-24">المجمع النووي</dt>
+              <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-28">المجمع النووي</dt>
               <dd className="text-[0.8125rem] text-foreground/80">
                 أنشاص، محافظة الشرقية (~60 كم شمال شرق القاهرة)
               </dd>
@@ -59,15 +61,31 @@ export default function ContactPage() {
         </div>
       </SectionWrapper>
 
-      {/* Radiation Inspection Outlets */}
-      <SectionWrapper id="inspection-outlets" alt>
-        <SectionHeading title="منافذ الفحص الإشعاعي" />
-
+      {/* ═══════════════════════════════════════════════════════════
+         SUPPORTING: Operational presence
+      ═══════════════════════════════════════════════════════════ */}
+      <SectionWrapper alt>
         <div className="mx-auto max-w-3xl">
-          <p className="text-[0.8125rem] leading-[1.8] text-foreground/80">
-            فرق الفحص الإشعاعي تنتشر في 6 منافذ: ميناء الإسكندرية، الدخيلة،
-            دمياط، شرق بورسعيد، غرب بورسعيد، مطار القاهرة الدولي.
-          </p>
+          <h2 className="text-[0.9375rem] font-bold text-primary">
+            منافذ الفحص الإشعاعي الجمركي
+          </h2>
+          <div className="gold-line mt-2.5" aria-hidden="true" />
+          <div className="mt-5 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/85">
+            <p>
+              تُغطّي فرق الفحص الإشعاعي ستة منافذ جمركية ضمن خدمة الفحص الإشعاعي
+              الإلزامية التي تُقدّمها الهيئة بالتعاون مع مصلحة الجمارك المصرية.
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {['ميناء الإسكندرية', 'الدخيلة', 'دمياط', 'شرق بورسعيد', 'غرب بورسعيد', 'مطار القاهرة الدولي'].map((port) => (
+                <span
+                  key={port}
+                  className="border border-border bg-background px-3 py-1.5 text-[0.75rem] text-foreground/75"
+                >
+                  {port}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </SectionWrapper>
     </>

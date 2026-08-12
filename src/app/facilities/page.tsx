@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
+import { EntityLink } from '@/components/eaea/EntityLink';
 import { InstitutionalImage } from '@/components/eaea/InstitutionalImage';
 import { facilities } from '@/data/facilities';
 import { getCenter } from '@/data/centers';
@@ -67,7 +68,7 @@ export default function FacilitiesPage() {
                     </p>
                     {center && (
                       <p className="text-[0.75rem] text-muted-foreground">
-                        {center.nameAr}
+                        <EntityLink href={`/centers/${center.slug}`}>{center.nameAr}</EntityLink>
                       </p>
                     )}
                     <p className="mt-2 text-[0.8125rem] leading-[1.85] text-foreground">
