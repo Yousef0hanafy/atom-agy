@@ -7,7 +7,7 @@ import { NextSteps } from '@/components/eaea/EntityLink';
 export const metadata: Metadata = {
   title: 'الهيكل التنظيمي',
   description:
-    'الهيكل التنظيمي لهيئة الطاقة الذرية المصرية: رئاسة الهيئة، الأمانة العامة، وأربعة مراكز بحثية متخصصة.',
+    'الهيكل التنظيمي لهيئة الطاقة الذرية: رئاسة الهيئة، الأمانة العامة، وأربعة مراكز بحثية متخصصة.',
 };
 
 export default function StructurePage() {
@@ -29,7 +29,7 @@ export default function StructurePage() {
         <div className="mx-auto max-w-3xl">
           <div className="space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
             <p>
-              تتبع هيئة الطاقة الذرية المصرية وزارة الكهرباء والطاقة المتجددة.
+              تتبع هيئة الطاقة الذرية وزارة الكهرباء والطاقة المتجددة.
               تتوزع البنية التنظيمية وفق تسلسل واضح يبدأ برئاسة الهيئة التي تتولى الإشراف
               العام والتوجيه الاستراتيجي، ثم الأمانة العامة التي تُعنى بالشؤون
               الإدارية والمالية والفنية، ثم المراكز البحثية الأربعة.
@@ -71,7 +71,7 @@ export default function StructurePage() {
           <div className="mt-5 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/85">
             <p>
               توجد جهات مصرية أخرى تعمل في المجال النووي لكنها مستقلة تمامًا عن هيئة
-              الطاقة الذرية المصرية ولا تتبعها تنظيميًا. من بينها:
+              الطاقة الذرية ولا تتبعها تنظيميًا. من بينها:
             </p>
             <ul className="space-y-2.5">
               <li className="flex items-start gap-2.5">

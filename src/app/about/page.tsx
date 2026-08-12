@@ -8,9 +8,9 @@ import { getEaeaImage } from '@/data/images';
 import { centers } from '@/data/centers';
 
 export const metadata: Metadata = {
-  title: 'نبذة عن الهيئة',
+  title: 'نبذة عن هيئة الطاقة الذرية',
   description:
-    'هيئة الطاقة الذرية المصرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة. تأسست عام 1955 كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.',
+    'هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة. تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.',
 };
 
 export default function AboutPage() {
@@ -33,7 +33,7 @@ export default function AboutPage() {
             aspectRatio={heroImage.aspectRatio}
           />
           <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
-            مباني ومنشآت الهيئة المصرية للطاقة الذرية — المصدر: {heroImage.source}
+            مباني ومنشآت هيئة الطاقة الذرية — المصدر: {heroImage.source}
           </p>
         </SectionWrapper>
       )}
@@ -46,7 +46,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-3xl">
           <div className="space-y-4 text-[0.875rem] leading-[1.9] text-foreground/90">
             <p className="text-[0.9375rem] font-semibold leading-[1.85] text-foreground">
-              هيئة الطاقة الذرية المصرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة.
+              هيئة الطاقة الذرية هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة.
               تأسست عام ١٩٥٥ لتكون أول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.
             </p>
             <p>
@@ -85,7 +85,7 @@ export default function AboutPage() {
       <SectionWrapper alt>
         <div className="mx-auto max-w-3xl">
           <h2 className="text-[0.9375rem] font-bold text-primary">
-            التفويض المؤسسي وال دور الوطني
+            التفويض المؤسسي والدور الوطني
           </h2>
           <div className="gold-line mt-2.5" aria-hidden="true" />
           <div className="mt-5 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/85">

@@ -5,6 +5,8 @@ import { partners } from '@/data/partners';
 
 export const metadata: Metadata = {
   title: 'التعاون الدولي والمحلي',
+  description:
+    'الشراكات الدولية والمحلية لهيئة الطاقة الذرية مع الوكالة الدولية للطاقة الذرية (IAEA) وشركات هندسية وجامعات ومؤسسات وطنية.',
 };
 
 export default function PartnershipsPage() {

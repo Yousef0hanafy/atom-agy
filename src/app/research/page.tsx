@@ -9,7 +9,7 @@ import { getCenter } from '@/data/centers';
 export const metadata: Metadata = {
   title: 'البحث العلمي والنشر',
   description:
-    'مجالات البحث العلمي في هيئة الطاقة الذرية المصرية تشمل الفيزياء النووية، كيمياء البوليمرات، التطبيقات النانوية الطبية، البيولوجيا الإشعاعية الزراعية، والاختبارات غير الإتلافية. تصدر الهيئة المجلة العربية للعلوم النووية وتطبيقاتها (AJNSA).',
+    'مجالات البحث العلمي في هيئة الطاقة الذرية تشمل الفيزياء النووية، كيمياء البوليمرات، التطبيقات النانوية الطبية، البيولوجيا الإشعاعية الزراعية، والاختبارات غير الإتلافية. تصدر الهيئة المجلة العربية للعلوم النووية وتطبيقاتها (AJNSA).',
 };
 
 export default function ResearchPage() {
@@ -57,7 +57,7 @@ export default function ResearchPage() {
                   <div className="mb-3 flex items-center gap-2">
                     <span className="text-[0.6875rem] font-semibold text-gold" dir="ltr">{center?.abbr}</span>
                     <span className="h-1 w-1 bg-border" aria-hidden="true" />
-                    <EntityLink href={`/centers/${centerSlug}`} className="text-[0.8125rem]">
+                    <EntityLink href={`/centers/${centerSlug}`}>
                       {center?.nameAr}
                     </EntityLink>
                   </div>
@@ -94,6 +94,9 @@ export default function ResearchPage() {
           <div className="mt-5 space-y-4 text-[0.875rem] leading-[1.9] text-foreground/85">
             <p>
               {ajnsa.description}
+            </p>
+            <p className="mt-3 text-[0.8125rem] leading-[1.85] text-foreground/75">
+              تُصدر المجلة عبر مكتب المعلومات والتوثيق والنشر (SIDPO) التابع لرئاسة الهيئة.
             </p>
           </div>
 

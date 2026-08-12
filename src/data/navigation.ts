@@ -19,7 +19,7 @@ export const mainNavigation: NavItem[] = [
   { label: 'الخدمات', href: '/services' },
   { label: 'المنشآت', href: '/facilities' },
   { label: 'البحث والنشر', href: '/research' },
-  { label: 'التعاون', href: '/partnerships' },
+  { label: 'التعاون الدولي', href: '/partnerships' },
   { label: 'التواصل', href: '/contact' },
 ];
 

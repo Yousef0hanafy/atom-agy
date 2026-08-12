@@ -4,6 +4,8 @@ import { SectionWrapper } from '@/components/eaea/SectionWrapper';
 
 export const metadata: Metadata = {
   title: 'التواصل',
+  description:
+    'معلومات التواصل مع هيئة الطاقة الذرية: المقر الرئيسي في مدينة نصر، والمجمع النووي في أنشاص.',
 };
 
 export default function ContactPage() {

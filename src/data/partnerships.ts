@@ -40,10 +40,34 @@ export const partners: Partner[] = [
     projects: ['مفاعلات الضبعة (NPPA)', 'توريد مكونات اليورانيوم لـ FMPP'],
   },
   {
+    nameAr: 'شركة بتروسيف',
+    nameEn: 'Petroserv',
+    type: 'local',
+    description: 'بروتوكول تعاون في التعامل مع المواد ذات النشاط الإشعاعي الطبيعي (NORM) في حقول البترول.',
+  },
+  {
     nameAr: 'الهيئة العربية للطاقة الذرية',
     nameEn: 'AAEA',
     type: 'local',
     description: 'إطار التعاون الإقليمي لتدريب الخبراء العرب في مجالات إنتاج النظائر والتقييم البيئي والتحاليل الإشعاعية.',
+  },
+  {
+    nameAr: 'وزارة السياحة والآثار',
+    nameEn: 'Ministry of Tourism and Antiquities',
+    type: 'local',
+    description: 'تعاون في تحليل الآثار بالتنشيط النيوتروني وتأريخها بالكربون-14 ومعالجة المخطوطات من التلف الميكروبي.',
+  },
+  {
+    nameAr: 'وزارة الري',
+    nameEn: 'Ministry of Water Resources and Irrigation',
+    type: 'local',
+    description: 'استشارات في تقييم استدامة الخزانات الجوفية باستخدام تقنيات هيدرولوجيا النظائر.',
+  },
+  {
+    nameAr: 'وزارة الزراعة واستصلاح الأراضي',
+    nameEn: 'Ministry of Agriculture and Land Reclamation',
+    type: 'local',
+    description: 'تعاون في تحليل المياه الجوفية وتقييم مشروعات الاستصلاح.',
   },
   {
     nameAr: 'جامعة الإسكندرية',

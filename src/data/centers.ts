@@ -33,7 +33,7 @@ export const centers: Center[] = [
       { name: "شعبة تطبيقات النظائر المشعة", description: "تطبيقات النظائر في الصناعة والبحث" },
       { name: "شعبة المفاعلات", description: "هندسة وتشغيل وصيانة المفاعلات البحثية" },
     ],
-    facilitySlugs: ["etrr-2", "rpf", "cyclotron", "fmpp"],
+    facilitySlugs: ["etrr-1", "etrr-2", "rpf", "cyclotron", "fmpp"],
     serviceSlugs: ["medical-isotopes", "ndt", "isotope-analysis"],
     researchAreas: ["الفيزياء النووية وهندسة المفاعلات", "تحليل التنشيط النيوتروني", "الاختبارات غير الإتلافية"],
   },

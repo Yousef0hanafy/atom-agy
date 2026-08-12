@@ -11,7 +11,7 @@ import { getImageForEntity, getImageForEntityExcluding } from '@/data/images';
 export const metadata: Metadata = {
   title: 'المنشآت الرئيسية',
   description:
-    'دليل المنشآت الرئيسية لهيئة الطاقة الذرية المصرية: المفاعلات البحثية، مصانع النظائر المشعة، وحدات التشعيع الصناعي، والمعامل المتخصصة.',
+    'دليل المنشآت الرئيسية لهيئة الطاقة الذرية: المفاعلات البحثية، مصانع النظائر المشعة، وحدات التشعيع الصناعي، والمعامل المتخصصة.',
 };
 
 export default function FacilitiesPage() {

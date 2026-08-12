@@ -33,7 +33,7 @@ export function Header() {
           <div className="relative h-9 w-9 shrink-0 overflow-hidden">
             <Image
               src="/eaea-logo.png"
-              alt="شعار هيئة الطاقة الذرية المصرية"
+              alt="شعار هيئة الطاقة الذرية"
               width={36}
               height={36}
               className="h-full w-full object-contain"
@@ -41,7 +41,7 @@ export function Header() {
           </div>
           <div className="hidden sm:block">
             <p className="text-[0.8125rem] font-bold leading-tight">
-              هيئة الطاقة الذرية المصرية
+              هيئة الطاقة الذرية
             </p>
             <p className="institutional-subtitle text-white/40 leading-tight" dir="ltr">
               Egyptian Atomic Energy Authority
@@ -115,7 +115,7 @@ export function Header() {
         </nav>
 
         {/* Mobile Navigation */}
-        <Sheet open={open} onOpenChange={setOpen} dir="rtl">
+        <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild className="lg:hidden">
             <button
               className="flex h-10 w-10 items-center justify-center text-white/80 hover:text-white"
@@ -143,7 +143,7 @@ export function Header() {
                 />
               </div>
               <p className="text-[0.8125rem] font-bold text-primary leading-tight">
-                هيئة الطاقة الذرية المصرية
+                هيئة الطاقة الذرية
               </p>
               <button
                 onClick={() => setOpen(false)}

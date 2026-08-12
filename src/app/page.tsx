@@ -46,7 +46,7 @@ export default function HomePage() {
           <div className="section-container relative z-10 flex h-full items-end pb-8 sm:pb-10 lg:pb-12">
             <div className="max-w-2xl">
               <h1 className="text-[1.5rem] font-extrabold leading-[1.4] text-white sm:text-[1.875rem] lg:text-[2.25rem]">
-                هيئة الطاقة الذرية المصرية
+                هيئة الطاقة الذرية
               </h1>
               <p className="institutional-subtitle mt-1 text-gold-light" dir="ltr">
                 Egyptian Atomic Energy Authority
@@ -54,7 +54,7 @@ export default function HomePage() {
               <div className="gold-line mt-3.5" />
               <p className="mt-3.5 text-[0.8125rem] leading-[1.85] text-white/75 sm:text-[0.875rem]">
                 هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة.
-                تأسست عام ١٩٥٥ لتكون أول كيان نووي في العالم العربي.
+                تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.
               </p>
             </div>
           </div>

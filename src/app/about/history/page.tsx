@@ -8,7 +8,7 @@ import { timeline, historicalEras } from '@/data/timeline';
 export const metadata: Metadata = {
   title: 'المسيرة التاريخية',
   description:
-    'مسيرة هيئة الطاقة الذرية المصرية منذ التأسيس عام 1955: من أول مفاعل بحثي عربي إلى الاعتمادات الدولية المتقدمة في القياسات الإشعاعية.',
+    'مسيرة هيئة الطاقة الذرية منذ التأسيس عام ١٩٥٥: من أول مفاعل بحثي عربي إلى الاعتمادات الدولية المتقدمة في القياسات الإشعاعية.',
 };
 
 export default function HistoryPage() {
@@ -56,7 +56,7 @@ export default function HistoryPage() {
         <div className="prose-container">
           <SectionHeading
             title="الخط الزمني"
-            subtitle="محطات رئيسية في مسيرة هيئة الطاقة الذرية المصرية"
+            subtitle="محطات رئيسية في مسيرة هيئة الطاقة الذرية"
           />
           <div>
             {timeline.map((item, i) => (

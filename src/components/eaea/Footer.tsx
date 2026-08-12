@@ -22,7 +22,7 @@ export function Footer() {
               </div>
               <div>
                 <p className="text-[0.8125rem] font-bold leading-tight text-white">
-                  هيئة الطاقة الذرية المصرية
+                  هيئة الطاقة الذرية
                 </p>
                 <p className="text-[0.625rem] text-white/30 leading-tight" dir="ltr">
                   Egyptian Atomic Energy Authority
@@ -31,7 +31,7 @@ export function Footer() {
             </div>
             <p className="mt-2.5 text-[0.75rem] leading-relaxed text-white/40 max-w-xs">
               هيئة حكومية ذات شخصية اعتبارية تتبع وزارة الكهرباء والطاقة المتجددة.
-              تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي.
+              تأسست عام ١٩٥٥ كأول كيان نووي في العالم العربي وثاني كيان نووي في أفريقيا.
             </p>
           </div>
 
@@ -89,6 +89,7 @@ export function Footer() {
             <div className="space-y-1 text-[0.75rem] text-white/40">
               <p>٣ شارع أحمد الزمر، مدينة نصر، القاهرة</p>
               <p dir="ltr" className="text-right">info@eaea.org.eg</p>
+              <p dir="ltr" className="text-right text-[0.6875rem]">eaea.sci.eg</p>
             </div>
           </div>
         </div>
@@ -98,7 +99,7 @@ export function Footer() {
       <div className="border-t border-white/[0.06]">
         <div className="section-container flex items-center justify-between py-3">
           <p className="text-[0.6875rem] text-white/25">
-            © {new Date().getFullYear()} هيئة الطاقة الذرية المصرية — جميع الحقوق محفوظة
+            © {new Date().getFullYear()} هيئة الطاقة الذرية — جميع الحقوق محفوظة
           </p>
           <p className="text-[0.625rem] text-white/20" dir="ltr">
             eaea.org.eg

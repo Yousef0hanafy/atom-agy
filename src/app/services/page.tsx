@@ -8,7 +8,7 @@ import { services, serviceCategoryGroups } from '@/data/services';
 export const metadata: Metadata = {
   title: 'الخدمات والتطبيقات',
   description:
-    'خدمات وتطبيقات هيئة الطاقة الذرية المصرية في المجالات الطبية والصناعية والعلمية والبيئية وبناء القدرات البشرية.',
+    'خدمات وتطبيقات هيئة الطاقة الذرية في المجالات الطبية والصناعية والعلمية والبيئية وبناء القدرات البشرية.',
 };
 
 export default function ServicesPage() {
