@@ -3,13 +3,13 @@ import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
 
 export const metadata: Metadata = {
-  title: 'التواصل',
+   title: 'التواصل',
   description:
     'معلومات التواصل مع هيئة الطاقة الذرية: المقر الرئيسي في مدينة نصر، والمجمع النووي في أنشاص.',
 };
 
 export default function ContactPage() {
-  return (
+   return (
     <>
       <PageBanner
         title="التواصل"
@@ -22,7 +22,7 @@ export default function ContactPage() {
       ═══════════════════════════════════════════════════════════ */}
       <SectionWrapper>
         <div className="mx-auto max-w-3xl">
-          <div className="border border-border divide-y divide-border">
+          <dl className="border border-border divide-y divide-border">
             {/* Headquarters */}
             <div className="flex flex-col gap-1.5 p-4 sm:flex-row sm:items-center sm:gap-4">
               <dt className="text-[0.75rem] font-bold text-primary shrink-0 w-28">المقر الرئيسي</dt>
@@ -59,7 +59,7 @@ export default function ContactPage() {
                 أنشاص، محافظة الشرقية (~60 كم شمال شرق القاهرة)
               </dd>
             </div>
-          </div>
+          </dl>
         </div>
       </SectionWrapper>
 
@@ -77,16 +77,16 @@ export default function ContactPage() {
               تُغطّي فرق الفحص الإشعاعي ستة منافذ جمركية ضمن خدمة الفحص الإشعاعي
               الإلزامية التي تُقدّمها الهيئة بالتعاون مع مصلحة الجمارك المصرية.
             </p>
-            <div className="flex flex-wrap gap-2.5">
+            <ul className="flex flex-wrap gap-2.5" role="list">
               {['ميناء الإسكندرية', 'الدخيلة', 'دمياط', 'شرق بورسعيد', 'غرب بورسعيد', 'مطار القاهرة الدولي'].map((port) => (
-                <span
+                <li
                   key={port}
                   className="border border-border bg-background px-3 py-1.5 text-[0.75rem] text-foreground/75"
                 >
                   {port}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </SectionWrapper>

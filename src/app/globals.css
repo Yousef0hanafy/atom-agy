@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant prefers-reduced-motion (&:is(.no-motion *));
 
 @theme inline {
   --color-background: var(--background);
@@ -79,6 +80,19 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+  /* Focus visibility — WCAG 2.1 AA keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  /* Remove default outline for mouse users */
+  :focus:not(:focus-visible) {
+    outline: none;
   }
   /* Institutional: English text should feel technical, not fashionable */
   [dir="ltr"], .text-ltr {

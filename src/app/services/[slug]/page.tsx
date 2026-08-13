@@ -107,15 +107,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     className={`p-3.5 ${
                       i > 0 && i % 2 !== 0 ? 'sm:border-r-0' : ''
                     } ${i < service.keyMetrics.length - 1 ? 'border-b sm:border-b-0' : ''} ${
-                      i % 2 === 0 ? 'border-l border-border' : ''
+                      i % 2 === 0 ? 'sm:border-r border-border' : ''
                     }`}
                   >
-                    <dd className="text-[1rem] font-bold text-foreground">
-                      {metric.value}
-                    </dd>
-                    <dt className="mt-0.5 text-[0.75rem] text-muted-foreground">
+                    <dt className="text-[0.75rem] text-muted-foreground">
                       {metric.label}
                     </dt>
+                    <dd className="mt-0.5 text-[1rem] font-bold text-foreground">
+                      {metric.value}
+                    </dd>
                   </div>
                 ))}
               </dl>

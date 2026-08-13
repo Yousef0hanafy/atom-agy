@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 interface PageBannerProps {
   title: string;
   titleEn?: string;
@@ -29,19 +31,19 @@ export function PageBanner({ title, titleEn, breadcrumb }: PageBannerProps) {
           <nav className="section-container py-2" aria-label="التنقل التفصيلي">
             <ol className="flex items-center gap-1.5 text-[0.75rem] text-muted-foreground">
               <li>
-                <a href="/" className="transition-colors hover:text-primary">
+                <Link href="/" className="transition-colors hover:text-primary">
                   الرئيسية
-                </a>
+                </Link>
               </li>
               {breadcrumb.map((item, i) => (
                 <li key={item.href} className="flex items-center gap-1.5">
                   <span className="text-border" aria-hidden="true">/</span>
                   {i === breadcrumb.length - 1 ? (
-                    <span className="text-foreground/70">{item.label}</span>
+                    <span aria-current="page" className="text-foreground/70">{item.label}</span>
                   ) : (
-                    <a href={item.href} className="transition-colors hover:text-primary">
+                    <Link href={item.href} className="transition-colors hover:text-primary">
                       {item.label}
-                    </a>
+                    </Link>
                   )}
                 </li>
               ))}

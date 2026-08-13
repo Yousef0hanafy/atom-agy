@@ -163,15 +163,15 @@ export default async function FacilityDetailPage({ params }: PageProps) {
                         ? 'border-b sm:border-b-0'
                         : ''
                     } ${
-                      i % 2 === 0 ? 'border-l border-border' : ''
+                      i % 2 === 0 ? 'sm:border-r border-border' : ''
                     }`}
                   >
-                    <dd className="text-[0.875rem] font-medium text-foreground">
-                      {spec.value}
-                    </dd>
-                    <dt className="mt-0.5 text-[0.75rem] text-muted-foreground">
+                    <dt className="text-[0.75rem] text-muted-foreground">
                       {spec.label}
                     </dt>
+                    <dd className="mt-0.5 text-[0.875rem] font-medium text-foreground">
+                      {spec.value}
+                    </dd>
                   </div>
                 ))}
               </dl>

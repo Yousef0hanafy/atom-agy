@@ -63,11 +63,15 @@ export function Header() {
                   className="relative"
                   onMouseEnter={() => setDropdownOpen(item.href)}
                   onMouseLeave={() => setDropdownOpen(null)}
+                  onFocus={() => setDropdownOpen(item.href)}
+                  onBlur={() => setDropdownOpen(null)}
                 >
                   <button
                     className={`nav-link flex items-center gap-1 ${
                       isActive ? "text-white" : ""
                     }`}
+                    aria-expanded={dropdownOpen === item.href}
+                    aria-haspopup="true"
                   >
                     {item.label}
                     <ChevronDown
@@ -106,7 +110,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`nav-link ${isActive ? "text-white" : ""}`}
+                className={`nav-link ${isActive ? "text-white" : ""}`} aria-current={isActive ? "page" : undefined}
               >
                 {item.label}
               </Link>

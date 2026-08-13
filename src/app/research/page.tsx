@@ -102,7 +102,7 @@ export default function ResearchPage() {
 
           {/* Journal metadata — clean reference list */}
           <dl className="mt-6 grid gap-0 border border-border sm:grid-cols-2">
-            <div className="border-l border-border p-3.5">
+            <div className="sm:border-r border-border p-3.5">
               <dt className="text-[0.75rem] text-muted-foreground">الناشر</dt>
               <dd className="mt-0.5 text-[0.8125rem] font-medium text-foreground">{ajnsa.publisher}</dd>
             </div>
@@ -110,7 +110,7 @@ export default function ResearchPage() {
               <dt className="text-[0.75rem] text-muted-foreground">المنصة</dt>
               <dd className="mt-0.5 text-[0.8125rem] font-medium text-foreground">{ajnsa.platform}</dd>
             </div>
-            <div className="border-l border-b sm:border-b-0 border-border p-3.5">
+            <div className="sm:border-r border-b sm:border-b-0 border-border p-3.5">
               <dt className="text-[0.75rem] text-muted-foreground">ISSN (طباعة)</dt>
               <dd className="mt-0.5 text-[0.8125rem] font-medium text-foreground" dir="ltr">{ajnsa.issnPrint}</dd>
             </div>

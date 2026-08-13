@@ -63,8 +63,14 @@ export default function RootLayout({
       <body
         className={`${cairo.variable} ${notoSansArabic.variable} antialiased`}
       >
+        <a
+          href="#main-content"
+          className="fixed top-1 right-1 z-[100] -translate-y-full bg-primary px-3 py-1.5 text-[0.75rem] font-medium text-white transition-transform focus:translate-y-0"
+        >
+          تخطي إلى المحتوى الرئيسي
+        </a>
         <Header />
-        <main className="min-h-screen pt-[5.5rem] lg:pt-[5.75rem]">
+        <main id="main-content" className="min-h-screen pt-[5.5rem] lg:pt-[5.75rem]">
           {children}
         </main>
         <Footer />
