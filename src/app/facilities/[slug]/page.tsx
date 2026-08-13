@@ -81,7 +81,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
         />
         {detailImage && (
           <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
-            {detailImage.depiction.substring(0, 200)} — المصدر: {detailImage.source}
+            المصدر: {detailImage.attribution || detailImage.source.split(' — ')[0]}
           </p>
         )}
       </SectionWrapper>
@@ -127,7 +127,7 @@ export default async function FacilityDetailPage({ params }: PageProps) {
                 src={secondImage.src}
               />
               <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
-                {secondImage.depiction.substring(0, 200)} — المصدر: {secondImage.source}
+                المصدر: {secondImage.attribution || secondImage.source.split(' — ')[0]}
               </p>
             </div>
           )}

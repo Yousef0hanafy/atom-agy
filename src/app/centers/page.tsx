@@ -39,9 +39,9 @@ export default function CentersPage() {
                   fallbackContent={center.abbr}
                 />
                 <div className="p-4">
-                  <h2 className="text-[0.9375rem] font-bold text-primary group-hover:text-primary/80">
+                  <h3 className="text-[0.9375rem] font-bold text-primary group-hover:text-primary/80">
                     {center.nameAr}
-                  </h2>
+                  </h3>
                   <p className="mt-0.5 text-[0.6875rem] text-muted-foreground" dir="ltr">
                     {center.nameEn}
                   </p>

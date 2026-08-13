@@ -33,7 +33,7 @@ export default function AboutPage() {
             aspectRatio={heroImage.aspectRatio}
           />
           <p className="mt-1.5 text-[0.6875rem] text-muted-foreground">
-            مباني ومنشآت هيئة الطاقة الذرية — المصدر: {heroImage.source}
+            مباني ومنشآت هيئة الطاقة الذرية — المصدر: {heroImage.attribution || heroImage.source.split(' — ')[0]}
           </p>
         </SectionWrapper>
       )}

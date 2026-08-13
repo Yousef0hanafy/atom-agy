@@ -140,7 +140,7 @@ export function Header() {
               <div className="relative h-8 w-8 shrink-0 overflow-hidden">
                 <Image
                   src="/eaea-logo.png"
-                  alt=""
+                alt="شعار هيئة الطاقة الذرية"
                   width={32}
                   height={32}
                   className="h-full w-full object-contain"
