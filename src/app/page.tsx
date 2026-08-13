@@ -10,12 +10,8 @@ import { ajnsa } from "@/data/research";
 import { ChevronLeft } from "lucide-react";
 
 export default function HomePage() {
-  const medicalIsotopes = services.find(s => s.slug === 'medical-isotopes');
-  const customsInspection = services.find(s => s.slug === 'customs-inspection');
-  const industrialIrradiation = services.find(s => s.slug === 'industrial-irradiation');
   const etrr2 = getFacility('etrr-2');
   const rpf = getFacility('rpf');
-  const nrc = centers.find(c => c.slug === 'nrc');
 
   const heroImage = getEaeaImage('etrr2-entrance-signage');
   const labImage = getEaeaImage('eaea-laboratory-inshas');
@@ -279,6 +275,15 @@ export default function HomePage() {
               </div>
             );
           })}
+        </div>
+        <div className="mt-3.5 text-center sm:hidden">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-primary"
+          >
+            جميع الخدمات
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </SectionWrapper>
 

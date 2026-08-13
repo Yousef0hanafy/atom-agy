@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "query": "مبنى هيئة الطاقة الذرية مصر city نصر",
+  "count": 5,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/94abffc1ad7f.jpg",
+      "caption": "",
+      "source": "RT Arabic",
+      "original_width": "864px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b9cd95920561.jpg",
+      "caption": "",
+      "source": "RT Arabic",
+      "original_width": "1705px",
+      "original_height": "955px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b75145c07c87.jpg",
+      "caption": "",
+      "source": "اليوم السابع",
+      "original_width": "1280px",
+      "original_height": "960px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/098908b48ce1.jpg",
+      "caption": "",
+      "source": "RT Arabic",
+      "original_width": "1620px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3765808236b1.jpg",
+      "caption": "",
+      "source": "RT Arabic",
+      "original_width": "1620px",
+      "original_height": "1080px"
+    }
+  ]
+}

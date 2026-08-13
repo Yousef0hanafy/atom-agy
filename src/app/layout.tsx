@@ -69,6 +69,31 @@ export default function RootLayout({
         >
           تخطي إلى المحتوى الرئيسي
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'GovernmentOrganization',
+              name: 'هيئة الطاقة الذرية',
+              alternateName: 'Egyptian Atomic Energy Authority',
+              abbreviation: 'EAEA',
+              url: 'https://eaea.org.eg',
+              foundingDate: '1955',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '٣ شارع أحمد الزمر، مدينة نصر',
+                addressLocality: 'القاهرة',
+                addressCountry: 'EG',
+              },
+              parentOrganization: {
+                '@type': 'GovernmentOrganization',
+                name: 'وزارة الكهرباء والطاقة المتجددة',
+                alternateName: 'Ministry of Electricity and Renewable Energy',
+              },
+            }),
+          }}
+        />
         <Header />
         <main id="main-content" className="min-h-screen pt-[5.5rem] lg:pt-[5.75rem]">
           {children}

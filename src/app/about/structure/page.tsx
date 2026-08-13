@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { PageBanner } from '@/components/eaea/PageBanner';
 import { SectionWrapper } from '@/components/eaea/SectionWrapper';
 import { NextSteps } from '@/components/eaea/EntityLink';
@@ -100,6 +99,18 @@ export default function StructurePage() {
               كلٌّ من هذه الجهات كيان قانوني مستقل بتبعيته وميزانيته واختصاصاته.
             </p>
           </div>
+        </div>
+      </SectionWrapper>
+
+      <SectionWrapper>
+        <div className="mx-auto max-w-3xl">
+          <NextSteps
+            title="تعرف المزيد"
+            items={[
+              { label: 'نبذة عن الهيئة', href: '/about', description: 'الهوية، التفويض المؤسسي، والدور الوطني' },
+              { label: 'المسيرة التاريخية', href: '/about/history', description: 'منذ التأسيس عام 1955 إلى الاعتمادات الدولية' },
+            ]}
+          />
         </div>
       </SectionWrapper>
     </>

@@ -37,7 +37,7 @@ export function PageBanner({ title, titleEn, breadcrumb }: PageBannerProps) {
               </li>
               {breadcrumb.map((item, i) => (
                 <li key={item.href} className="flex items-center gap-1.5">
-                  <span className="text-border" aria-hidden="true">/</span>
+                  <span className="text-border" aria-hidden="true">‏‹‏</span>
                   {i === breadcrumb.length - 1 ? (
                     <span aria-current="page" className="text-foreground/70">{item.label}</span>
                   ) : (

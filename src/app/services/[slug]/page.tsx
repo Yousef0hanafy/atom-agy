@@ -105,9 +105,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <div
                     key={metric.label}
                     className={`p-3.5 ${
-                      i > 0 && i % 2 !== 0 ? 'sm:border-r-0' : ''
-                    } ${i < service.keyMetrics.length - 1 ? 'border-b sm:border-b-0' : ''} ${
-                      i % 2 === 0 ? 'sm:border-r border-border' : ''
+                      i < service.keyMetrics.length - 1 ? 'border-b border-border' : ''
+                    } ${
+                      i % 2 === 0 && i < service.keyMetrics.length - (service.keyMetrics.length % 2 === 0 ? 0 : 1)
+                        ? 'sm:border-b-0 sm:border-l border-border'
+                        : ''
                     }`}
                   >
                     <dt className="text-[0.75rem] text-muted-foreground">

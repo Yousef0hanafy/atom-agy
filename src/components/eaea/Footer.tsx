@@ -99,7 +99,7 @@ export function Footer() {
       <div className="border-t border-white/[0.06]">
         <div className="section-container flex items-center justify-between py-3">
           <p className="text-[0.6875rem] text-white/25">
-            © {new Date().getFullYear()} هيئة الطاقة الذرية — جميع الحقوق محفوظة
+            © ٢٠٢٦ هيئة الطاقة الذرية — جميع الحقوق محفوظة
           </p>
           <p className="text-[0.625rem] text-white/20" dir="ltr">
             eaea.org.eg

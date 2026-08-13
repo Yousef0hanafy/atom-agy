@@ -37,9 +37,9 @@ export default function ContactPage() {
               <dd className="text-[0.8125rem] text-foreground/80">
                 <p dir="ltr" className="text-right">info@eaea.org.eg</p>
                 <p className="mt-1 text-[0.75rem] text-muted-foreground">
-                  <span>@eaea.org.eg للمراسلات العامة</span>
+                  <span>eaea.org.eg للمراسلات العامة</span>
                   {' — '}
-                  <span>@eaea.sci.eg للمراسلات العلمية</span>
+                  <span>eaea.sci.eg للمراسلات العلمية</span>
                 </p>
               </dd>
             </div>

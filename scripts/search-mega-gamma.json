@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "query": "Mega Gamma irradiation facility Egypt NCRRT cobalt-60",
+  "count": 3,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f6272ed81bfb.png",
+      "caption": "",
+      "source": "Nature",
+      "original_width": "1200px",
+      "original_height": "1210px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7cb3c36c305c.png",
+      "caption": "",
+      "source": "Springer Nature",
+      "original_width": "993px",
+      "original_height": "933px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4cc62123423d.png",
+      "caption": "",
+      "source": "Springer Nature",
+      "original_width": "1200px",
+      "original_height": "904px"
+    }
+  ]
+}
